@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html class="scroll-smooth" lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Specialities & Services | Apollo Spectra Hospitals Chembur</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100;300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "primary": "#001128",
+                        "secondary": "#00629e",
+                        "secondary-container": "#51aeff",
+                        "surface": "#f7fafc",
+                        "on-surface": "#181c1e",
+                        "on-surface-variant": "#44474e",
+                        "on-primary": "#ffffff",
+                    },
+                    "fontFamily": {
+                        "body": ["Inter"],
+                    }
+                },
+            },
+        }
+    </script>
+    <style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        .service-scroll-link.active {
+            color: #00629e;
+            border-left: 4px solid #00629e;
+            padding-left: 1rem;
+        }
+    </style>
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+</head>
+<body class="bg-surface font-body text-on-surface">
+    <!-- Top Navigation -->
+    <nav class="fixed top-0 w-full z-50 bg-white/80 backdrop-blur-xl shadow-sm">
+        <div class="flex justify-between items-center w-full px-8 py-4 max-w-7xl mx-auto">
+            <div class="text-xl font-bold tracking-tighter text-primary">Apollo Spectra</div>
+            <div class="hidden md:flex items-center gap-8">
+                <a class="text-slate-600 hover:text-primary transition-colors font-medium text-sm" href="index.html#home">Home</a>
+                <a class="text-slate-600 hover:text-primary transition-colors font-medium text-sm" href="index.html#about">About</a>
+                <a class="text-[#F5A623] border-b-2 border-[#F5A623] pb-1 font-medium text-sm" href="services.html">Specialities</a>
+                <a class="text-slate-600 hover:text-primary transition-colors font-medium text-sm" href="doctors.html">Doctors</a>
+                <a class="text-slate-600 hover:text-primary transition-colors font-medium text-sm" href="#facilities">Facilities</a>
+                <a class="text-slate-600 hover:text-primary transition-colors font-medium text-sm" href="#patient-info">Patient Info</a>
+            </div>
+            <button onclick="location.href='appointment.html'" class="bg-primary text-on-primary px-6 py-2 rounded-full text-sm font-semibold hover:opacity-90 active:scale-95 transition-all">
+                Contact
+            </button>
+        </div>
+    </nav>
+
+    <!-- Header Section -->
+    <header class="pt-32 pb-16 bg-primary text-white overflow-hidden">
+        <div class="max-w-7xl mx-auto px-8 relative">
+            <div class="max-w-3xl" data-aos="fade-right">
+                <span class="text-secondary-container font-bold tracking-[0.2em] uppercase text-xs">Clinical Excellence</span>
+                <h1 class="text-5xl font-black mt-4 mb-6 tracking-tight leading-tight">Advanced Specialities</h1>
+                <p class="text-slate-400 text-lg leading-relaxed">Discover our comprehensive range of surgical and medical services. We combine world-class technology with compassionate care to ensure the best possible outcomes for our patients.</p>
+            </div>
+        </div>
+    </header>
+
+    <div class="max-w-7xl mx-auto px-8 py-24 grid grid-cols-1 lg:grid-cols-4 gap-16">
+        <!-- Sidebar Navigation -->
+        <aside class="hidden lg:block">
+            <div class="sticky top-32 space-y-4">
+                <h4 class="text-xs font-black uppercase tracking-widest text-on-surface-variant mb-6">Our Departments</h4>
+                <a href="#ortho" class="block py-2 text-on-surface-variant hover:text-secondary font-bold transition-all border-l-2 border-transparent pl-4">Orthopaedics</a>
+                <a href="#urology" class="block py-2 text-on-surface-variant hover:text-secondary font-bold transition-all border-l-2 border-transparent pl-4">Urology</a>
+                <a href="#ent" class="block py-2 text-on-surface-variant hover:text-secondary font-bold transition-all border-l-2 border-transparent pl-4">ENT</a>
+                <a href="#surgery" class="block py-2 text-on-surface-variant hover:text-secondary font-bold transition-all border-l-2 border-transparent pl-4">General Surgery</a>
+                <a href="#gynae" class="block py-2 text-on-surface-variant hover:text-secondary font-bold transition-all border-l-2 border-transparent pl-4">Gynaecology</a>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <div class="lg:col-span-3 space-y-32">
+            <!-- Orthopaedics -->
+            <section id="ortho" class="scroll-mt-32" data-aos="fade-up">
+                <div class="flex items-center gap-4 mb-6">
+                    <span class="w-12 h-12 bg-secondary/10 rounded-2xl flex items-center justify-center">
+                        <span class="material-symbols-outlined text-secondary text-3xl">orthopedics</span>
+                    </span>
+                    <h2 class="text-4xl font-black text-primary tracking-tight">Orthopaedics & Joint Replacement</h2>
+                </div>
+                <div class="grid md:grid-cols-2 gap-8 mb-12">
+                    <div class="space-y-4">
+                        <p class="text-on-surface-variant leading-relaxed">Our Orthopaedic department is a center of excellence for bone and joint health. We specialize in everything from complex trauma cases to sophisticated robotic-assisted joint replacements.</p>
+                        <div class="bg-surface-container-low p-6 rounded-2xl border border-outline-variant/30 text-sm">
+                            <h5 class="font-bold text-primary mb-3">Key Highlights:</h5>
+                            <ul class="space-y-2">
+                                <li class="flex gap-2"><span class="material-symbols-outlined text-secondary text-sm">check</span> Zero-infection surgical suites</li>
+                                <li class="flex gap-2"><span class="material-symbols-outlined text-secondary text-sm">check</span> Computer-aided navigational surgery</li>
+                                <li class="flex gap-2"><span class="material-symbols-outlined text-secondary text-sm">check</span> Post-operative physiotherapy hub</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="rounded-3xl overflow-hidden shadow-xl aspect-video">
+                        <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuC0bDqM4JivOpdWqLvzbs5k601T7C6brCxD7U0IObm52UrNj6bu7inmKdScMgjrqPcTF0j1ddJQ7oGYqikjPAAeeaMKNvB_VkWDeCYIH1uyiLnR-mI306cawmJMMxoho_u6838pdgR3AKWGP0fZV5wzFY-iLkvqt7krGUdwdzB3ej25dEFQQIDn886NTHGBDXNR7KwuLkFSdL2VrbQC9WLyV0yXQt4Sre5mqtIxVoQLgYlZlSi1NQzUtf6d8oBNJ6bEVftBj23gwMc" class="w-full h-full object-cover" alt="Orthopaedic Surgery">
+                    </div>
+                </div>
+                <div class="grid grid-cols-2 md:grid-cols-3 gap-4">
+                    <div class="p-4 bg-white rounded-xl shadow-sm border border-outline-variant/10 text-center">
+                        <h6 class="font-bold text-sm text-primary">Knee Replacement</h6>
+                    </div>
+                    <div class="p-4 bg-white rounded-xl shadow-sm border border-outline-variant/10 text-center">
+                        <h6 class="font-bold text-sm text-primary">Hip Replacement</h6>
+                    </div>
+                    <div class="p-4 bg-white rounded-xl shadow-sm border border-outline-variant/10 text-center">
+                        <h6 class="font-bold text-sm text-primary">Arthroscopy</h6>
+                    </div>
+                </div>
+                <button onclick="location.href='appointment.html'" class="mt-8 bg-primary text-white px-8 py-3 rounded-xl font-bold hover:bg-secondary transition-all">Enquire for Orthopaedics</button>
+            </section>
+
+            <!-- Urology -->
+            <section id="urology" class="scroll-mt-32" data-aos="fade-up">
+                <div class="flex items-center gap-4 mb-6">
+                    <span class="w-12 h-12 bg-secondary/10 rounded-2xl flex items-center justify-center">
+                        <span class="material-symbols-outlined text-secondary text-3xl">nephrology</span>
+                    </span>
+                    <h2 class="text-4xl font-black text-primary tracking-tight">Urology & Nephrology</h2>
+                </div>
+                <!-- Similar detailed structure as Ortho -->
+                <div class="grid md:grid-cols-2 gap-8 mb-12">
+                    <div class="space-y-4">
+                        <p class="text-on-surface-variant leading-relaxed">Specialized care for urinary tract infections, kidney stones, and prostate health. Our urologists utilize minimally invasive laser technologies for precision surgery.</p>
+                        <ul class="grid grid-cols-1 gap-3 text-sm font-medium">
+                            <li class="flex items-center gap-2"><span class="w-2 h-2 bg-secondary rounded-full"></span> Laser Stone Fragmentation (RIRS/PCNL)</li>
+                            <li class="flex items-center gap-2"><span class="w-2 h-2 bg-secondary rounded-full"></span> Prostate Surgery (HOLEP/TURP)</li>
+                            <li class="flex items-center gap-2"><span class="w-2 h-2 bg-secondary rounded-full"></span> Reconstructive Urology</li>
+                        </ul>
+                    </div>
+                    <div class="bg-secondary p-8 rounded-[2.5rem] text-white overflow-hidden relative group">
+                        <div class="relative z-10">
+                            <h4 class="text-xl font-bold mb-4">Precision Laser Care</h4>
+                            <p class="text-secondary-fixed opacity-80 text-sm">Advanced Holmium and Thulium lasers for painless stone removal and rapid recovery.</p>
+                        </div>
+                        <span class="material-symbols-outlined text-[150px] absolute -right-10 -bottom-10 opacity-10 group-hover:scale-110 transition-transform">biotech</span>
+                    </div>
+                </div>
+                <button onclick="location.href='appointment.html'" class="bg-primary text-white px-8 py-3 rounded-xl font-bold hover:bg-secondary transition-all">Enquire for Urology</button>
+            </section>
+
+            <!-- ENT -->
+            <section id="ent" class="scroll-mt-32" data-aos="fade-up">
+                <div class="flex items-center gap-4 mb-6">
+                    <span class="w-12 h-12 bg-secondary/10 rounded-2xl flex items-center justify-center">
+                        <span class="material-symbols-outlined text-secondary text-3xl">hearing</span>
+                    </span>
+                    <h2 class="text-4xl font-black text-primary tracking-tight">Ears, Nose & Throat (ENT)</h2>
+                </div>
+                <p class="text-on-surface-variant mb-12 leading-relaxed max-w-2xl">From routine tonsillectomies to complex sinus surgeries and cochlear implants, our ENT department provides comprehensive diagnostic and surgical solutions.</p>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <div class="bg-white p-6 rounded-2xl border border-outline-variant/10 shadow-sm hover:shadow-md transition-all">
+                        <h5 class="font-bold text-primary mb-2">Sleep Apnea</h5>
+                        <p class="text-xs text-on-surface-variant">Advanced diagnostics and surgical management for sleep disorders and snoring.</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-2xl border border-outline-variant/10 shadow-sm hover:shadow-md transition-all">
+                        <h5 class="font-bold text-primary mb-2">FESS Surgery</h5>
+                        <p class="text-xs text-on-surface-variant">Functional Endoscopic Sinus Surgery for chronic sinusitis and nasal polyps.</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-2xl border border-outline-variant/10 shadow-sm hover:shadow-md transition-all">
+                        <h5 class="font-bold text-primary mb-2">Hearing Care</h5>
+                        <p class="text-xs text-on-surface-variant">Comprehensive Audiology services and microscopic ear surgeries.</p>
+                    </div>
+                </div>
+                <button onclick="location.href='appointment.html'" class="mt-8 bg-primary text-white px-8 py-3 rounded-xl font-bold hover:bg-secondary transition-all">Enquire for ENT</button>
+            </section>
+        </div>
+    </div>
+
+    <!-- Infrastructure/Facilities Section ported from main for context -->
+    <section class="py-24 bg-primary text-on-primary overflow-hidden" id="facilities">
+        <div class="max-w-7xl mx-auto px-8 mb-16">
+            <h2 class="text-4xl font-black mb-8" data-aos="fade-up">World-Class Facilities</h2>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4" data-aos="fade-up">
+                <div class="bg-white/5 p-6 rounded-xl border border-white/10">
+                    <span class="material-symbols-outlined text-secondary-container mb-4 text-3xl">emergency</span>
+                    <h4 class="font-bold text-sm text-center">24/7 Pharmacy</h4>
+                </div>
+                <div class="bg-white/5 p-6 rounded-xl border border-white/10">
+                    <span class="material-symbols-outlined text-secondary-container mb-4 text-3xl">biotech</span>
+                    <h4 class="font-bold text-sm text-center">Advanced Lab</h4>
+                </div>
+                <div class="bg-white/5 p-6 rounded-xl border border-white/10">
+                    <span class="material-symbols-outlined text-secondary-container mb-4 text-3xl">radiology</span>
+                    <h4 class="font-bold text-sm text-center">Digital X-Ray</h4>
+                </div>
+                <div class="bg-white/5 p-6 rounded-xl border border-white/10">
+                    <span class="material-symbols-outlined text-secondary-container mb-4 text-3xl">restaurant</span>
+                    <h4 class="font-bold text-sm text-center">Dietary Support</h4>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer ported from doctors.html for consistency -->
+    <footer class="bg-primary text-white py-24 px-8 overflow-hidden">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-12 mb-16">
+            <div class="col-span-1 md:col-span-2 space-y-8">
+                <div class="text-2xl font-black tracking-tighter">Apollo Spectra</div>
+                <p class="text-on-primary-container max-w-sm">Leading the way in advanced surgical care and multi-speciality medical excellence in Mumbai.</p>
+            </div>
+            <div>
+                <h6 class="font-bold mb-6 text-secondary-container uppercase tracking-widest text-xs">Navigation</h6>
+                <ul class="space-y-3 text-sm text-on-primary-container">
+                    <li><a class="hover:text-white transition-colors" href="index.html">Home</a></li>
+                    <li><a class="hover:text-white transition-colors" href="doctors.html">Doctors</a></li>
+                    <li><a class="hover:text-white transition-colors" href="services.html">Specialities</a></li>
+                </ul>
+            </div>
+            <div>
+                <h6 class="font-bold mb-6 text-secondary-container uppercase tracking-widest text-xs">Quick Links</h6>
+                <ul class="space-y-3 text-sm text-on-primary-container">
+                    <li><a class="hover:text-white transition-colors" href="appointment.html">Book Appointment</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="max-w-7xl mx-auto pt-8 border-t border-white/10 text-center text-xs text-on-primary-container">
+            <p>© 2024 Apollo Spectra Hospitals. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({ duration: 800, once: true });
+        
+        // Simple Sidebar scrollspy
+        window.addEventListener('scroll', () => {
+            const sections = document.querySelectorAll('section[id]');
+            const sidebarLinks = document.querySelectorAll('aside a');
+            
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                if (pageYOffset >= sectionTop - 100) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            sidebarLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href').includes(current)) {
+                    link.classList.add('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>

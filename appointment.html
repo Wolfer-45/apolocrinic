@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html class="scroll-smooth" lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Book an Appointment | Apollo Spectra Hospitals Chembur</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100;300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "primary": "#001128",
+                        "secondary": "#00629e",
+                        "secondary-container": "#51aeff",
+                        "surface": "#f7fafc",
+                        "on-surface": "#181c1e",
+                        "on-surface-variant": "#44474e",
+                        "on-primary": "#ffffff",
+                    },
+                    "fontFamily": {
+                        "body": ["Inter"],
+                    }
+                },
+            },
+        }
+    </script>
+    <style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        .form-input-focus {
+            transition: all 0.3s ease;
+        }
+        .form-input-focus:focus {
+            box-shadow: 0 0 0 4px rgba(0, 98, 158, 0.1);
+            border-color: #00629e;
+        }
+    </style>
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+</head>
+<body class="bg-surface font-body text-on-surface flex flex-col min-h-screen">
+    <!-- Simple Header -->
+    <nav class="w-full z-50 bg-white shadow-sm py-4">
+        <div class="flex justify-between items-center w-full px-8 max-w-7xl mx-auto">
+            <a href="index.html" class="text-xl font-bold tracking-tighter text-primary flex items-center gap-2">
+                <span class="material-symbols-outlined text-secondary translate-y-[-1px]">arrow_back</span>
+                Apollo Spectra
+            </a>
+            <div class="text-xs font-bold text-on-surface-variant uppercase tracking-widest hidden md:block">Appointment Request Center</div>
+        </div>
+    </nav>
+
+    <main class="flex-grow flex items-center justify-center py-20 px-8 bg-gradient-to-b from-white to-surface-container-low">
+        <div class="max-w-4xl w-full grid md:grid-cols-5 gap-0 rounded-[2.5rem] overflow-hidden shadow-2xl bg-white border border-outline-variant/30">
+            
+            <!-- Left Panel (Info) -->
+            <div class="md:col-span-2 bg-primary p-12 text-white flex flex-col justify-between relative overflow-hidden">
+                <div class="relative z-10">
+                    <h1 class="text-4xl font-black mb-6 tracking-tight">Confirm Your Visit</h1>
+                    <p class="text-on-primary-container text-sm leading-relaxed mb-12">Submit your details and we'll immediately redirect you to our WhatsApp coordination team for a confirmed time slot.</p>
+                    
+                    <div class="space-y-8">
+                        <div class="flex items-start gap-4">
+                            <span class="material-symbols-outlined text-secondary-container">verified_user</span>
+                            <div>
+                                <h4 class="font-bold text-sm">Verified Doctors</h4>
+                                <p class="text-[10px] text-on-primary-container opacity-80">Access to all senior consultants in Mumbai.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4">
+                            <span class="material-symbols-outlined text-secondary-container">bolt</span>
+                            <div>
+                                <h4 class="font-bold text-sm">Instant Sync</h4>
+                                <p class="text-[10px] text-on-primary-container opacity-80">Direct connection via WhatsApp for quick response.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="relative z-10 pt-12 border-t border-white/10">
+                    <p class="text-[10px] font-bold uppercase tracking-widest text-secondary-container mb-2">Support Line</p>
+                    <a href="tel:+912241170000" class="text-xl font-black">+91 22 4117 0000</a>
+                </div>
+
+                <!-- Abstract Decorations -->
+                <div class="absolute -right-20 -bottom-20 w-64 h-64 bg-white/5 rounded-full blur-3xl"></div>
+            </div>
+
+            <!-- Right Panel (Form) -->
+            <div class="md:col-span-3 p-12">
+                <form id="fullAppointmentForm" class="grid grid-cols-1 gap-6">
+                    <div>
+                        <label class="text-[10px] font-black uppercase tracking-widest text-on-surface-variant mb-2 block">Personal Details</label>
+                        <div class="grid grid-cols-2 gap-4">
+                            <input id="fullName" required type="text" placeholder="Full Name" class="w-full bg-surface-container border-0 rounded-2xl p-4 text-sm form-input-focus">
+                            <input id="phoneNumber" required type="tel" placeholder="Phone Number" class="w-full bg-surface-container border-0 rounded-2xl p-4 text-sm form-input-focus">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="text-[10px] font-black uppercase tracking-widest text-on-surface-variant mb-2 block">Speciality & Doctor</label>
+                        <div class="grid grid-cols-1 gap-4">
+                            <select id="speciality" required class="w-full bg-surface-container border-0 rounded-2xl p-4 text-sm form-input-focus">
+                                <option value="" disabled selected>Select Speciality</option>
+                                <option>Orthopaedics</option>
+                                <option>Urology</option>
+                                <option>ENT</option>
+                                <option>General Surgery</option>
+                                <option>Gynaecology</option>
+                                <option>Other</option>
+                            </select>
+                            <select id="preferredDoctor" class="w-full bg-surface-container border-0 rounded-2xl p-4 text-sm form-input-focus">
+                                <option value="" selected>No Preference (Any Expert)</option>
+                                <option>Dr. Sambit Patnaik</option>
+                                <option>Dr. Priyank Patel</option>
+                                <option>Dr. Sharmila Mulye</option>
+                                <option>Dr. Dilip Rajpal</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="text-[10px] font-black uppercase tracking-widest text-on-surface-variant mb-2 block">Visit Schedule</label>
+                        <div class="grid grid-cols-2 gap-4">
+                            <input id="prefDate" required type="date" class="w-full bg-surface-container border-0 rounded-2xl p-4 text-sm form-input-focus">
+                            <select id="prefTime" required class="w-full bg-surface-container border-0 rounded-2xl p-4 text-sm form-input-focus">
+                                <option value="" disabled selected>Preferred Time</option>
+                                <option>10:00 AM - 12:00 PM</option>
+                                <option>12:00 PM - 02:00 PM</option>
+                                <option>02:00 PM - 04:00 PM</option>
+                                <option>04:00 PM - 06:00 PM</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="text-[10px] font-black uppercase tracking-widest text-on-surface-variant mb-2 block">Additional Info (Optional)</label>
+                        <textarea id="moreDetails" rows="3" placeholder="Briefly describe your symptoms or health concerns..." class="w-full bg-surface-container border-0 rounded-2xl p-4 text-sm form-input-focus resize-none"></textarea>
+                    </div>
+
+                    <button type="submit" class="w-full bg-secondary text-white font-black py-5 rounded-2xl hover:bg-primary transition-all shadow-lg active:scale-95 flex items-center justify-center gap-3">
+                        REQUEST VIA WHATSAPP
+                        <span class="material-symbols-outlined">rocket_launch</span>
+                    </button>
+                    
+                    <p class="text-[10px] text-center text-on-surface-variant px-4">By clicking the button, you will be directed to WhatsApp to complete your booking. Your privacy is our priority.</p>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <!-- Simple Footer -->
+    <footer class="py-8 bg-white border-t border-outline-variant/30">
+        <div class="max-w-7xl mx-auto px-8 flex flex-col md:flex-row justify-between items-center gap-4">
+            <div class="text-xs font-bold text-on-surface-variant">© 2024 Apollo Spectra Hospitals, Chembur.</div>
+            <div class="flex gap-6 text-xs font-bold text-primary">
+                <a href="index.html" class="hover:text-secondary">Home</a>
+                <a href="services.html" class="hover:text-secondary">Services</a>
+                <a href="doctors.html" class="hover:text-secondary">Doctors</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.getElementById('fullAppointmentForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const name = document.getElementById('fullName').value;
+            const phone = document.getElementById('phoneNumber').value;
+            const speciality = document.getElementById('speciality').value;
+            const doctor = document.getElementById('preferredDoctor').value || "Any Available Expert";
+            const date = document.getElementById('prefDate').value;
+            const time = document.getElementById('prefTime').value;
+            const details = document.getElementById('moreDetails').value;
+            
+            let message = `Hello Apollo Spectra (Chembur),\n\nI want to book an appointment with following details:\n\n`;
+            message += `👤 Name: ${name}\n`;
+            message += `📞 Phone: ${phone}\n`;
+            message += `🏥 Speciality: ${speciality}\n`;
+            message += `👨‍⚕️ Preferred Doctor: ${doctor}\n`;
+            message += `📅 Date: ${date}\n`;
+            message += `⏰ Time: ${time}\n`;
+            if (details) message += `📝 Note: ${details}\n`;
+            
+            const whatsappUrl = `https://wa.me/912241170000?text=${encodeURIComponent(message)}`;
+            window.open(whatsappUrl, '_blank');
+        });
+    </script>
+</body>
+</html>

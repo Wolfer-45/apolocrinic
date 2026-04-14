@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html class="scroll-smooth" lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Expert Doctors | Apollo Spectra Hospitals Chembur</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100;300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "primary": "#001128",
+                        "secondary": "#00629e",
+                        "secondary-container": "#51aeff",
+                        "surface": "#f7fafc",
+                        "on-surface": "#181c1e",
+                        "on-surface-variant": "#44474e",
+                        "on-primary": "#ffffff",
+                        "primary-container": "#0a2647",
+                        "outline-variant": "#c4c6cf",
+                    },
+                    "fontFamily": {
+                        "body": ["Inter"],
+                    }
+                },
+            },
+        }
+    </script>
+    <style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        .sticky-btn {
+            box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+            transition: all 0.3s ease;
+        }
+        .sticky-btn:hover { transform: translateY(-5px) scale(1.05); }
+        .filter-btn.active {
+            background-color: #001128;
+            color: white;
+        }
+    </style>
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+</head>
+<body class="bg-surface font-body text-on-surface">
+    <!-- Top Navigation -->
+    <nav class="fixed top-0 w-full z-50 bg-white/80 backdrop-blur-xl shadow-sm">
+        <div class="flex justify-between items-center w-full px-8 py-4 max-w-7xl mx-auto">
+            <div class="text-xl font-bold tracking-tighter text-primary">Apollo Spectra</div>
+            <div class="hidden md:flex items-center gap-8">
+                <a class="text-slate-600 hover:text-primary transition-colors font-medium text-sm" href="index.html#home">Home</a>
+                <a class="text-slate-600 hover:text-primary transition-colors font-medium text-sm" href="index.html#about">About</a>
+                <a class="text-slate-600 hover:text-primary transition-colors font-medium text-sm" href="services.html">Specialities</a>
+                <a class="text-[#F5A623] border-b-2 border-[#F5A623] pb-1 font-medium text-sm" href="doctors.html">Doctors</a>
+                <a class="text-slate-600 hover:text-primary transition-colors font-medium text-sm" href="services.html#facilities">Facilities</a>
+                <a class="text-slate-600 hover:text-primary transition-colors font-medium text-sm" href="services.html#patient-info">Patient Info</a>
+            </div>
+            <button onclick="location.href='appointment.html'" class="bg-primary text-on-primary px-6 py-2 rounded-full text-sm font-semibold hover:opacity-90 active:scale-95 transition-all">
+                Contact
+            </button>
+        </div>
+    </nav>
+
+    <!-- Header Section -->
+    <header class="pt-32 pb-16 bg-primary text-white overflow-hidden">
+        <div class="max-w-7xl mx-auto px-8 relative">
+            <div class="max-w-3xl" data-aos="fade-right">
+                <span class="text-secondary-container font-bold tracking-[0.2em] uppercase text-xs">Excellence in Healthcare</span>
+                <h1 class="text-5xl font-black mt-4 mb-6 tracking-tight leading-tight">Our Expert Consultants</h1>
+                <p class="text-slate-400 text-lg leading-relaxed">Meet the world-class medical professionals committed to your recovery journey. Our specialists bring decades of experience and cutting-edge surgical expertise to Apollo Spectra Hospitals, Chembur.</p>
+            </div>
+            <div class="absolute right-0 top-0 opacity-10 hidden lg:block">
+                <span class="material-symbols-outlined text-[300px]">medical_services</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Filter Section -->
+    <section class="py-8 bg-white border-b border-outline-variant/30 sticky top-[72px] z-40">
+        <div class="max-w-7xl mx-auto px-8">
+            <div class="flex flex-wrap items-center gap-4">
+                <span class="text-sm font-bold text-primary mr-4">Filter by Speciality:</span>
+                <button onclick="filterDoctors('all')" class="filter-btn active px-4 py-2 rounded-full border border-primary/20 text-sm font-medium hover:bg-primary/5 transition-all">All</button>
+                <button onclick="filterDoctors('Orthopaedics')" class="filter-btn px-4 py-2 rounded-full border border-primary/20 text-sm font-medium hover:bg-primary/5 transition-all">Orthopaedics</button>
+                <button onclick="filterDoctors('Spine')" class="filter-btn px-4 py-2 rounded-full border border-primary/20 text-sm font-medium hover:bg-primary/5 transition-all">Spine Surgery</button>
+                <button onclick="filterDoctors('Gynaecology')" class="filter-btn px-4 py-2 rounded-full border border-primary/20 text-sm font-medium hover:bg-primary/5 transition-all">Gynaecology</button>
+                <button onclick="filterDoctors('Surgery')" class="filter-btn px-4 py-2 rounded-full border border-primary/20 text-sm font-medium hover:bg-primary/5 transition-all">General Surgery</button>
+                <button onclick="filterDoctors('Urology')" class="filter-btn px-4 py-2 rounded-full border border-primary/20 text-sm font-medium hover:bg-primary/5 transition-all">Urology</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Doctors Directory -->
+    <section class="py-24">
+        <div class="max-w-7xl mx-auto px-8">
+            <div id="doctorsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-12">
+                <!-- Dr. Sambit Patnaik -->
+                <div class="doctor-card bg-white rounded-[2rem] overflow-hidden shadow-lg hover:shadow-2xl transition-all group" data-speciality="Orthopaedics" data-aos="fade-up">
+                    <div class="h-80 overflow-hidden relative">
+                        <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCzNIMhGUlu0R12Hhb4l9BddOxik-epB4JqjN7MOYEDvATnuhX1KR-6X3gHtDpmnyr8cd0edAQB8tgGjZY1YjtOCDhRjm1vs6n44u58pfPusW_CXfzT4qzhxd18veVoA3si8NBvZXpuAF2jd0oa1dN17zT-XU31TnIhifRYJR5Nzp-A6oJRvV8qlDNhX7H-pSep6zUIPUbidWRvoAr5TsiVOOmKDieAETGruuwCAhiuQcH0mzwZgw4ykDWSlziTym_M8Z_k1S3k2ZE" alt="Dr. Sambit Patnaik">
+                        <div class="absolute inset-0 bg-gradient-to-t from-primary/60 to-transparent flex items-end p-8">
+                            <span class="bg-secondary-container text-primary text-[10px] px-3 py-1 rounded-full font-black uppercase tracking-widest">Orthopaedics Specialist</span>
+                        </div>
+                    </div>
+                    <div class="p-8">
+                        <div class="flex justify-between items-start mb-4">
+                            <div>
+                                <h3 class="text-2xl font-black text-primary tracking-tight">Dr. Sambit Patnaik</h3>
+                                <p class="text-secondary font-bold text-sm">MBBS, MS - Orthopaedics</p>
+                            </div>
+                            <div class="text-right">
+                                <span class="block text-xs font-bold text-on-surface-variant uppercase tracking-widest">Experience</span>
+                                <span class="text-xl font-black text-primary">15+ Yrs</span>
+                            </div>
+                        </div>
+                        <p class="text-on-surface-variant text-sm leading-relaxed mb-6">Expert in joint replacement, sports medicine, and minimal invasive orthopaedic surgeries with a focus on rapid recovery.</p>
+                        <ul class="space-y-2 mb-8 text-sm">
+                            <li class="flex items-center gap-2"><span class="material-symbols-outlined text-secondary text-lg">check_circle</span> Total Knee Replacement</li>
+                            <li class="flex items-center gap-2"><span class="material-symbols-outlined text-secondary text-lg">check_circle</span> Arthroscopy Specialist</li>
+                            <li class="flex items-center gap-2"><span class="material-symbols-outlined text-secondary text-lg">check_circle</span> Trauma Care</li>
+                        </ul>
+                        <button onclick="location.href='appointment.html'" class="w-full border-2 border-primary text-primary font-bold py-3 rounded-xl hover:bg-primary hover:text-white transition-all">Book Consultation</button>
+                    </div>
+                </div>
+
+                <!-- Dr. Priyank Patel -->
+                <div class="doctor-card bg-white rounded-[2rem] overflow-hidden shadow-lg hover:shadow-2xl transition-all group" data-speciality="Spine" data-aos="fade-up" data-aos-delay="100">
+                    <div class="h-80 overflow-hidden relative">
+                        <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCf9xg5QJTr6sdcXpfiRCWSRGc13LjJAl-qdReOoHlakHoBOISuiIxUvKsoKaIvrCMN281JQa3zZ7NHaLgKlAF9bblw0YCB8d_2LU_QBxTSZEu-BO9LhgLPK6pOizRnFiDIw48oD2D2aWTADhL7dZRWrxuTUaqaI44UkpcpBT3-Zbn0J3zNgTaFZQ_gHxaAya-EXSc4bRVRNwBMyzKZ29wzvdCXw_2vtElhgpJQAqnPW1o5ywlRHtuJTgIQggk5hhTyYd9vsC8qlI8" alt="Dr. Priyank Patel">
+                        <div class="absolute inset-0 bg-gradient-to-t from-primary/60 to-transparent flex items-end p-8">
+                            <span class="bg-secondary-container text-primary text-[10px] px-3 py-1 rounded-full font-black uppercase tracking-widest">Spine Surgeon</span>
+                        </div>
+                    </div>
+                    <div class="p-8">
+                        <div class="flex justify-between items-start mb-4">
+                            <div>
+                                <h3 class="text-2xl font-black text-primary tracking-tight">Dr. Priyank Patel</h3>
+                                <p class="text-secondary font-bold text-sm">MBBS, MS, DNB</p>
+                            </div>
+                            <div class="text-right">
+                                <span class="block text-xs font-bold text-on-surface-variant uppercase tracking-widest">Experience</span>
+                                <span class="text-xl font-black text-primary">12+ Yrs</span>
+                            </div>
+                        </div>
+                        <p class="text-on-surface-variant text-sm leading-relaxed mb-6">Renowned for complex spine surgeries, endoscopic disc surgery, and robotic-assisted spinal procedures.</p>
+                        <ul class="space-y-2 mb-8 text-sm">
+                            <li class="flex items-center gap-2"><span class="material-symbols-outlined text-secondary text-lg">check_circle</span> Microdiscectomy</li>
+                            <li class="flex items-center gap-2"><span class="material-symbols-outlined text-secondary text-lg">check_circle</span> Scoliosis Correction</li>
+                            <li class="flex items-center gap-2"><span class="material-symbols-outlined text-secondary text-lg">check_circle</span> Spine Stabilization</li>
+                        </ul>
+                        <button onclick="location.href='appointment.html'" class="w-full border-2 border-primary text-primary font-bold py-3 rounded-xl hover:bg-primary hover:text-white transition-all">Book Consultation</button>
+                    </div>
+                </div>
+
+                <!-- Dr. Sharmila Mulye -->
+                <div class="doctor-card bg-white rounded-[2rem] overflow-hidden shadow-lg hover:shadow-2xl transition-all group" data-speciality="Gynaecology" data-aos="fade-up" data-aos-delay="200">
+                    <div class="h-80 overflow-hidden relative">
+                        <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAE0jvwL7CLGebUqxNMTi4NpnLN_f0UhC1QoyYwbVbva9CEwplxdtyx-6DVKizQeUtlC6aAoi5UPD0yiyal7zkS6bRRY7oEsNZMhpx9zFWRfJNVNY5UsBy4pO9b2dfBkBXVi4r_e8OsQ5apPicbI-ttRtsJLat0eKjb_vbo4RfIWOxAHYIwYU4pwLitmt0WJALUe8lj3R7JR_K3ltEvbWk5yIaSVgDhbHDXD3Gln5xrdas_IjwLfMyXrj1DqEyKIHEhIt5lW4sj3QU" alt="Dr. Sharmila Mulye">
+                        <div class="absolute inset-0 bg-gradient-to-t from-primary/60 to-transparent flex items-end p-8">
+                            <span class="bg-secondary-container text-primary text-[10px] px-3 py-1 rounded-full font-black uppercase tracking-widest">OBS & Gynaecology</span>
+                        </div>
+                    </div>
+                    <div class="p-8">
+                        <div class="flex justify-between items-start mb-4">
+                            <div>
+                                <h3 class="text-2xl font-black text-primary tracking-tight">Dr. Sharmila Mulye</h3>
+                                <p class="text-secondary font-bold text-sm">MBBS, MD - OBGYN</p>
+                            </div>
+                            <div class="text-right">
+                                <span class="block text-xs font-bold text-on-surface-variant uppercase tracking-widest">Experience</span>
+                                <span class="text-xl font-black text-primary">20+ Yrs</span>
+                            </div>
+                        </div>
+                        <p class="text-on-surface-variant text-sm leading-relaxed mb-6">Expert in high-risk pregnancy, laparoscopic gynaecological surgeries, and fertility management.</p>
+                        <ul class="space-y-2 mb-8 text-sm">
+                            <li class="flex items-center gap-2"><span class="material-symbols-outlined text-secondary text-lg">check_circle</span> Hysterectomy</li>
+                            <li class="flex items-center gap-2"><span class="material-symbols-outlined text-secondary text-lg">check_circle</span> Fertility Treatments</li>
+                            <li class="flex items-center gap-2"><span class="material-symbols-outlined text-secondary text-lg">check_circle</span> PCOD Management</li>
+                        </ul>
+                        <button onclick="location.href='appointment.html'" class="w-full border-2 border-primary text-primary font-bold py-3 rounded-xl hover:bg-primary hover:text-white transition-all">Book Consultation</button>
+                    </div>
+                </div>
+
+                <!-- Dr. Dilip Rajpal -->
+                <div class="doctor-card bg-white rounded-[2rem] overflow-hidden shadow-lg hover:shadow-2xl transition-all group" data-speciality="Surgery" data-aos="fade-up">
+                    <div class="h-80 overflow-hidden relative">
+                        <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB6P8qqgplqokB4_6D5ZAkI9fhFODJhhm37T-R9_u_9xbKj2rlwly8j4F4lIVMtHwyu8-J_IbDk58mZUBfHY0HXuuN8BKCVq9U2RJ2gChZ7rpYdvcCod2w4VY6vmjI3_qtiD82H3sqYYuHaGs03inR9BvERYzT7bkPLLv76zlXy3d-8E4Yew7zY1qBpPjRxAibp_B31919NWiOk30BzNeinjnptsNDjgZwBy9EenvDs_4EYqti-zM3b5cjiBDpC9Up0DQQoXfSx690" alt="Dr. Dilip Rajpal">
+                        <div class="absolute inset-0 bg-gradient-to-t from-primary/60 to-transparent flex items-end p-8">
+                            <span class="bg-secondary-container text-primary text-[10px] px-3 py-1 rounded-full font-black uppercase tracking-widest">General Surgery</span>
+                        </div>
+                    </div>
+                    <div class="p-8">
+                        <div class="flex justify-between items-start mb-4">
+                            <div>
+                                <h3 class="text-2xl font-black text-primary tracking-tight">Dr. Dilip Rajpal</h3>
+                                <p class="text-secondary font-bold text-sm">MBBS, MS - Surgery</p>
+                            </div>
+                            <div class="text-right">
+                                <span class="block text-xs font-bold text-on-surface-variant uppercase tracking-widest">Experience</span>
+                                <span class="text-xl font-black text-primary">18+ Yrs</span>
+                            </div>
+                        </div>
+                        <p class="text-on-surface-variant text-sm leading-relaxed mb-6">Specialist in laparoscopic (keyhole) surgery, hernia repairs, and complex gastrointestinal procedures.</p>
+                        <ul class="space-y-2 mb-8 text-sm">
+                            <li class="flex items-center gap-2"><span class="material-symbols-outlined text-secondary text-lg">check_circle</span> Appendectomy</li>
+                            <li class="flex items-center gap-2"><span class="material-symbols-outlined text-secondary text-lg">check_circle</span> Hernia Repair</li>
+                            <li class="flex items-center gap-2"><span class="material-symbols-outlined text-secondary text-lg">check_circle</span> Colorectal Surgery</li>
+                        </ul>
+                        <button onclick="location.href='appointment.html'" class="w-full border-2 border-primary text-primary font-bold py-3 rounded-xl hover:bg-primary hover:text-white transition-all">Book Consultation</button>
+                    </div>
+                </div>
+
+                <!-- Dr. Vinod Kumar (Added Sample) -->
+                <div class="doctor-card bg-white rounded-[2rem] overflow-hidden shadow-lg hover:shadow-2xl transition-all group" data-speciality="Urology" data-aos="fade-up" data-aos-delay="100">
+                    <div class="h-80 overflow-hidden relative">
+                        <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD9dOpN4K9eM8L3G9Y5v8jR6bZ9tZ9vR6bZ9tZ9vR6bZ9tZ9vR6bZ9tZ9vR6bZ9tZ9vR6bZ9tZ9vR6bZ9tZ9v" alt="Dr. Vinod Kumar">
+                        <div class="absolute inset-0 bg-gradient-to-t from-primary/60 to-transparent flex items-end p-8">
+                            <span class="bg-secondary-container text-primary text-[10px] px-3 py-1 rounded-full font-black uppercase tracking-widest">Urology Specialist</span>
+                        </div>
+                    </div>
+                    <div class="p-8">
+                        <div class="flex justify-between items-start mb-4">
+                            <div>
+                                <h3 class="text-2xl font-black text-primary tracking-tight">Dr. Vinod Kumar</h3>
+                                <p class="text-secondary font-bold text-sm">MBBS, MS, MCh - Urology</p>
+                            </div>
+                            <div class="text-right">
+                                <span class="block text-xs font-bold text-on-surface-variant uppercase tracking-widest">Experience</span>
+                                <span class="text-xl font-black text-primary">14+ Yrs</span>
+                            </div>
+                        </div>
+                        <p class="text-on-surface-variant text-sm leading-relaxed mb-6">Expert in endourology, kidney stone management, and robotic urological surgeries with exceptional precision.</p>
+                        <ul class="space-y-2 mb-8 text-sm">
+                            <li class="flex items-center gap-2"><span class="material-symbols-outlined text-secondary text-lg">check_circle</span> Laser Stone Surgery</li>
+                            <li class="flex items-center gap-2"><span class="material-symbols-outlined text-secondary text-lg">check_circle</span> Prostate Enlargement</li>
+                            <li class="flex items-center gap-2"><span class="material-symbols-outlined text-secondary text-lg">check_circle</span> Kidney Transplant</li>
+                        </ul>
+                        <button onclick="location.href='appointment.html'" class="w-full border-2 border-primary text-primary font-bold py-3 rounded-xl hover:bg-primary hover:text-white transition-all">Book Consultation</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-primary text-white py-24 px-8 overflow-hidden">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-12 mb-16">
+            <div class="col-span-1 md:col-span-2 space-y-8" data-aos="fade-right">
+                <div class="text-2xl font-black tracking-tighter">Apollo Spectra</div>
+                <p class="text-on-primary-container max-w-sm">Leading the way in advanced surgical care and multi-speciality medical excellence in Mumbai.</p>
+                <div class="flex gap-4">
+                    <a href="#" class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center hover:bg-secondary transition-colors"><span class="material-symbols-outlined">share</span></a>
+                    <a href="#" class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center hover:bg-secondary transition-colors"><span class="material-symbols-outlined">public</span></a>
+                </div>
+            </div>
+            <div>
+                <h6 class="font-bold mb-6 text-secondary-container uppercase tracking-widest text-xs">Navigation</h6>
+                <ul class="space-y-3 text-sm text-on-primary-container">
+                    <li><a class="hover:text-white transition-colors" href="index.html">Home</a></li>
+                    <li><a class="hover:text-white transition-colors" href="index.html#about">About Us</a></li>
+                    <li><a class="hover:text-white transition-colors" href="services.html">Specialities</a></li>
+                    <li><a class="hover:text-white transition-colors" href="doctors.html">Doctors</a></li>
+                </ul>
+            </div>
+            <div>
+                <h6 class="font-bold mb-6 text-secondary-container uppercase tracking-widest text-xs">Quick Links</h6>
+                <ul class="space-y-3 text-sm text-on-primary-container">
+                    <li><a class="hover:text-white transition-colors" href="appointment.html">Book Appointment</a></li>
+                    <li><a class="hover:text-white transition-colors" href="services.html">Emergency Care</a></li>
+                    <li><a class="hover:text-white transition-colors" href="services.html">Health Packages</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="max-w-7xl mx-auto pt-8 border-t border-white/10 text-center text-xs text-on-primary-container">
+            <p>© 2024 Apollo Spectra Hospitals. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Sticky Contact Buttons -->
+    <div class="fixed bottom-6 right-6 z-[60] flex flex-col gap-4">
+        <a href="https://wa.me/912241170000?text=Hello%20Apollo%20Spectra,%20I'd%20like%20to%20book%20an%20appointment." target="_blank" class="sticky-btn w-14 h-14 bg-[#25D366] text-white rounded-full flex items-center justify-center shadow-2xl">
+            <svg class="w-8 h-8 fill-current" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-4.821 4.754a8.962 8.962 0 01-4.433-1.176l-.318-.189-3.295.865.881-3.21-.208-.33a8.932 8.932 0 01-1.37-4.71c0-4.943 4.02-8.963 8.963-8.963 2.395 0 4.647.933 6.339 2.626a8.904 8.904 0 012.627 6.337c0 4.944-4.02 8.965-8.963 8.965m9.544-16.883A10.603 10.603 0 0012.652 1.13C6.79 1.13 2.031 5.889 2.031 11.75c0 1.876.49 3.707 1.418 5.328L1.5 23l6.135-1.61a10.612 10.612 0 005.013 1.26c5.86 0 10.618-4.759 10.618-10.62a10.59 10.59 0 00-3.075-7.509z"/></svg>
+        </a>
+        <a href="tel:+912241170000" class="sticky-btn w-14 h-14 bg-secondary text-white rounded-full flex items-center justify-center shadow-2xl">
+            <span class="material-symbols-outlined text-3xl">call</span>
+        </a>
+    </div>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({ duration: 800, once: true });
+
+        function filterDoctors(category) {
+            const cards = document.querySelectorAll('.doctor-card');
+            const buttons = document.querySelectorAll('.filter-btn');
+
+            buttons.forEach(btn => {
+                btn.classList.remove('active');
+                if (btn.innerText.includes(category) || (category === 'all' && btn.innerText === 'All')) {
+                    btn.classList.add('active');
+                }
+            });
+
+            cards.forEach(card => {
+                if (category === 'all' || card.getAttribute('data-speciality').includes(category)) {
+                    card.style.display = 'block';
+                    setTimeout(() => card.style.opacity = '1', 10);
+                } else {
+                    card.style.opacity = '0';
+                    setTimeout(() => card.style.display = 'none', 300);
+                }
+            });
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,1044 @@
+<!DOCTYPE html>
+
+<html class="scroll-smooth" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Apollo Spectra Hospitals | Chembur - Advanced Surgical Care</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100;300;400;500;600;700;800;900&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "tertiary-container": "#372100",
+                        "surface-variant": "#e0e3e5",
+                        "on-primary-fixed-variant": "#30476a",
+                        "on-secondary-fixed": "#001d34",
+                        "inverse-surface": "#2d3133",
+                        "tertiary": "#1b0e00",
+                        "background": "#f7fafc",
+                        "surface-container-lowest": "#ffffff",
+                        "on-background": "#181c1e",
+                        "primary-fixed": "#d5e3ff",
+                        "on-surface": "#181c1e",
+                        "error-container": "#ffdad6",
+                        "surface-container-high": "#e5e9eb",
+                        "on-surface-variant": "#44474e",
+                        "on-secondary-container": "#00406a",
+                        "surface": "#f7fafc",
+                        "on-tertiary-fixed-variant": "#633f00",
+                        "on-tertiary-fixed": "#291800",
+                        "tertiary-fixed-dim": "#ffb955",
+                        "primary-fixed-dim": "#b0c8f1",
+                        "outline-variant": "#c4c6cf",
+                        "on-primary": "#ffffff",
+                        "inverse-primary": "#b0c8f1",
+                        "error": "#ba1a1a",
+                        "secondary": "#00629e",
+                        "surface-container-highest": "#e0e3e5",
+                        "secondary-container": "#51aeff",
+                        "on-secondary": "#ffffff",
+                        "on-primary-fixed": "#001c3b",
+                        "on-error-container": "#93000a",
+                        "on-error": "#ffffff",
+                        "surface-bright": "#f7fafc",
+                        "primary-container": "#0a2647",
+                        "secondary-fixed": "#cfe5ff",
+                        "on-secondary-fixed-variant": "#004a79",
+                        "surface-tint": "#485f83",
+                        "on-tertiary": "#ffffff",
+                        "primary": "#001128",
+                        "surface-container": "#ebeef0",
+                        "on-tertiary-container": "#c17f00",
+                        "surface-dim": "#d7dadc",
+                        "tertiary-fixed": "#ffddb4",
+                        "outline": "#74777f",
+                        "on-primary-container": "#768eb4",
+                        "inverse-on-surface": "#eef1f3",
+                        "surface-container-low": "#f1f4f6",
+                        "secondary-fixed-dim": "#9acbff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "fontFamily": {
+                        "headline": ["Inter"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    }
+                },
+            },
+        }
+    </script>
+    <style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+
+        .tonal-shift {
+            background-color: #f1f4f6;
+        }
+
+        .glass-header {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(20px);
+        }
+
+        /* Custom Styles for Treatments */
+        .treatment-card {
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .treatment-details {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease-out, opacity 0.3s ease-out;
+            opacity: 0;
+        }
+        
+        .treatment-card.expanded .treatment-details {
+            max-height: 500px;
+            opacity: 1;
+            margin-top: 1rem;
+        }
+
+        .treatment-card.expanded .expand-icon {
+            transform: rotate(180deg);
+        }
+
+        /* Process Steps */
+        .process-line {
+            background: linear-gradient(90deg, #00629e 0%, #cfe5ff 100%);
+        }
+
+        /* Testimonial Slider */
+        .testimonial-track {
+            display: flex;
+            transition: transform 0.5s ease-in-out;
+        }
+
+        /* Sticky Buttons */
+        .sticky-btn {
+            box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+            transition: all 0.3s ease;
+        }
+        .sticky-btn:hover {
+            transform: translateY(-5px) scale(1.05);
+        }
+    </style>
+    <!-- AOS Animation Library -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+</head>
+
+<body class="bg-surface font-body text-on-surface">
+    <!-- Top Navigation -->
+    <nav class="fixed top-0 w-full z-50 bg-white/80 backdrop-blur-xl shadow-sm">
+        <div class="flex justify-between items-center w-full px-8 py-4 max-w-7xl mx-auto">
+            <div class="text-xl font-bold tracking-tighter text-[#0A2647]">Apollo Spectra</div>
+            <div class="hidden md:flex items-center gap-8">
+                <a class="text-[#F5A623] border-b-2 border-[#F5A623] pb-1 font-['Inter'] font-medium text-sm tracking-tight"
+                    href="#home">Home</a>
+                <a class="text-slate-600 hover:text-[#0A2647] transition-colors font-['Inter'] font-medium text-sm tracking-tight"
+                    href="#about">About</a>
+                <a class="text-slate-600 hover:text-[#0A2647] transition-colors font-['Inter'] font-medium text-sm tracking-tight"
+                    href="#specialities">Specialities</a>
+                <a class="text-slate-600 hover:text-[#0A2647] transition-colors font-['Inter'] font-medium text-sm tracking-tight"
+                    href="#doctors">Doctors</a>
+                <a class="text-slate-600 hover:text-[#0A2647] transition-colors font-['Inter'] font-medium text-sm tracking-tight"
+                    href="#facilities">Facilities</a>
+                <a class="text-slate-600 hover:text-[#0A2647] transition-colors font-['Inter'] font-medium text-sm tracking-tight"
+                    href="#patient-info">Patient Info</a>
+            </div>
+            <button
+                class="bg-primary text-on-primary px-6 py-2 rounded-full text-sm font-semibold hover:opacity-90 active:scale-95 transition-all">
+                Contact
+            </button>
+        </div>
+    </nav>
+    <!-- Hero Section -->
+    <section class="relative pt-24 min-h-[921px] flex items-center overflow-hidden" id="home">
+        <div class="absolute inset-0 z-0">
+            <img alt="Hospital Hero" class="w-full h-full object-cover opacity-10"
+                data-alt="Modern high-end hospital corridor with soft natural light, clean architectural lines, and professional clinical atmosphere in deep navy tones"
+                src="https://lh3.googleusercontent.com/aida-public/AB6AXuB5aep5jTjtQbm8WGbsPMZKrmiW6y3WuHbcp5AQuGoJt56lardNmXOZtXj1qI0dlTzsFhXkZJOeecO0Bnwow2oZjCOy0QnXg_B4EWKNRtcc5HbvL1t3DXDUPSYg6wtyRDVHTFNdBIEbun3FEtfDsUy7w54MHTYahA9hActWJ069Z3KL1LPZjYLL384t5pfTZ0lvmRLnELPeKW5NOJx5yJypCUD_rWY-_cUNtwV29gSn7qUVQClYlHfu_C23K8O9Xb0T_gEWWOGTGBs" />
+            <div class="absolute inset-0 bg-gradient-to-r from-surface to-transparent"></div>
+        </div>
+        <div class="max-w-7xl mx-auto px-8 grid md:grid-cols-2 gap-12 relative z-10">
+            <div class="space-y-8">
+                <div class="inline-flex items-center gap-2 bg-secondary-container/20 px-4 py-2 rounded-full" data-aos="fade-right">
+                    <span class="material-symbols-outlined text-secondary text-sm">verified</span>
+                    <span class="text-xs font-label uppercase tracking-widest text-secondary font-bold">Premier Surgical
+                        Care in Chembur</span>
+                </div>
+                <h1 class="text-6xl md:text-7xl font-extrabold text-primary tracking-tighter leading-tight" data-aos="fade-up" data-aos-delay="100">
+                    Advanced Surgical Care. <br /><span class="text-secondary">Compassionate Healing.</span>
+                </h1>
+                <p class="text-on-surface-variant text-lg leading-relaxed max-w-md" data-aos="fade-up" data-aos-delay="200">
+                    Bringing together the world's finest surgeons and cutting-edge medical technology to provide a
+                    sanctuary for your recovery.
+                </p>
+                <div class="flex flex-wrap gap-4" data-aos="fade-up" data-aos-delay="300">
+                    <button
+                        onclick="location.href='#appointment'"
+                        class="bg-secondary text-on-secondary px-8 py-4 rounded-full font-bold shadow-lg hover:brightness-110 transition-all">
+                        Book Appointment
+                    </button>
+                    <button
+                        onclick="location.href='#treatments'"
+                        class="border-2 border-primary text-primary px-8 py-4 rounded-full font-bold hover:bg-primary hover:text-on-primary transition-all">
+                        Explore Services
+                    </button>
+                </div>
+                <!-- Floating Badge -->
+                <div
+                    class="flex items-center gap-4 bg-surface-container-lowest p-4 rounded-xl shadow-xl w-fit border border-outline-variant/10" data-aos="zoom-in" data-aos-delay="400">
+                    <div class="flex -space-x-3">
+                        <div
+                            class="w-10 h-10 rounded-full bg-secondary text-white flex items-center justify-center border-2 border-white text-xs font-bold">
+                            4.6</div>
+                        <div
+                            class="w-10 h-10 rounded-full bg-primary text-white flex items-center justify-center border-2 border-white text-xs font-bold">
+                            76+</div>
+                    </div>
+                    <div>
+                        <div class="text-sm font-bold text-primary">Patient Rating | Doctors</div>
+                        <div class="text-xs text-on-surface-variant">Trusted by 50,000+ Patients</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- About Us -->
+    <section class="py-24 bg-surface-container-low" id="about">
+        <div class="max-w-7xl mx-auto px-8">
+            <div class="grid md:grid-cols-2 gap-16 items-center">
+                <div class="relative" data-aos="fade-right">
+                    <div class="absolute -top-4 -left-4 w-24 h-24 bg-tertiary-fixed opacity-20 rounded-full blur-2xl">
+                    </div>
+                    <img alt="About Apollo Spectra" class="rounded-2xl shadow-2xl relative z-10"
+                        data-alt="Interior of a luxury private hospital suite with ergonomic furniture, patient-centered design, and warm welcoming lighting"
+                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuAIFEvBkTQWnDolxfqSXNWTlOkDkN7cTOrirZltj-wx5J2V3Z6Z-GpS7dsh4YidQWJhXCiV0o24-KNFUtCGpdXgg7Lyl7emd1rDOJZTksNdDdpEZSHGxE0UREDZ6PU2rzDa8G0LYAi7d9Wdd-3WPnbNob0PJovaUpXpTp6SWDEtFuLhhMfZdNe10PARLJMFzniDKmKFCcqNw6-g4egyT45aodke2v8WHs_OGNOAXMa9SVpp6e1f4Yn_VkLAzCWmlqZNjkRFcdW2x68" />
+                    <div class="absolute -bottom-8 -right-8 bg-primary text-white p-8 rounded-2xl z-20 hidden md:block">
+                        <span class="text-4xl font-bold">10,000+</span>
+                        <p class="text-sm opacity-80 uppercase tracking-widest mt-2">Sq. Ft. Medical Excellence</p>
+                    </div>
+                </div>
+                <div class="space-y-6" data-aos="fade-left">
+                    <h2 class="text-4xl font-black text-primary tracking-tight">Precision in Every Procedure</h2>
+                    <p class="text-on-surface-variant text-lg leading-relaxed">
+                        Apollo Spectra Hospitals, Chembur, is a boutique healthcare provider that combines the
+                        convenience of a small facility with the clinical excellence of a large hospital. Our facility
+                        is designed to provide seamless surgical care across various specialities.
+                    </p>
+                    <div class="grid grid-cols-2 gap-8 pt-6">
+                        <div class="border-l-4 border-secondary pl-6">
+                            <h3 class="text-3xl font-black text-primary">13+</h3>
+                            <p class="text-sm font-label uppercase text-on-surface-variant">In-patient Beds</p>
+                        </div>
+                        <div class="border-l-4 border-secondary pl-6">
+                            <h3 class="text-3xl font-black text-primary">4</h3>
+                            <p class="text-sm font-label uppercase text-on-surface-variant">Advanced OTs</p>
+                        </div>
+                        <div class="border-l-4 border-secondary pl-6">
+                            <h3 class="text-3xl font-black text-primary">24/7</h3>
+                            <p class="text-sm font-label uppercase text-on-surface-variant">Emergency Care</p>
+                        </div>
+                        <div class="border-l-4 border-secondary pl-6">
+                            <h3 class="text-3xl font-black text-primary">NABL</h3>
+                            <p class="text-sm font-label uppercase text-on-surface-variant">Accredited Labs</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Our Treatments -->
+    <section class="py-24 bg-surface" id="treatments">
+        <div class="max-w-7xl mx-auto px-8">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <span class="text-secondary font-bold tracking-[0.2em] uppercase text-xs">Our Services</span>
+                <h2 class="text-4xl font-black text-primary mt-4 tracking-tight">Advanced Treatments & Procedures</h2>
+                <p class="text-on-surface-variant mt-4 max-w-2xl mx-auto">We provide comprehensive surgical and medical care using the most advanced technologies available today.</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Treatment Card 1 -->
+                <div class="treatment-card bg-surface-container-lowest p-8 rounded-2xl shadow-sm hover:shadow-xl border border-outline-variant/10 group cursor-pointer" data-aos="fade-up" data-aos-delay="100" onclick="toggleTreatment(this)">
+                    <div class="flex justify-between items-start mb-6">
+                        <div class="w-14 h-14 bg-secondary/10 rounded-2xl flex items-center justify-center group-hover:bg-secondary group-hover:text-white transition-all duration-300">
+                            <span class="material-symbols-outlined text-3xl">monitor_weight</span>
+                        </div>
+                        <span class="material-symbols-outlined expand-icon text-on-surface-variant transition-transform duration-300">expand_more</span>
+                    </div>
+                    <h3 class="text-xl font-bold text-primary mb-3">Bariatric Surgery</h3>
+                    <p class="text-on-surface-variant text-sm leading-relaxed">Advanced weight loss procedures for long-term health and wellness.</p>
+                    <div class="treatment-details">
+                        <p class="text-sm text-on-surface-variant border-t border-outline-variant/10 pt-4">Our bariatric program includes Gastric Bypass, Sleeve Gastrectomy, and Mini Gastric Bypass, all performed using minimally invasive techniques for faster recovery.</p>
+                        <button class="mt-4 text-secondary font-bold text-sm flex items-center gap-2 group/btn">
+                            Learn More <span class="material-symbols-outlined text-sm group-hover/btn:translate-x-1 transition-transform">arrow_forward</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Treatment Card 2 -->
+                <div class="treatment-card bg-surface-container-lowest p-8 rounded-2xl shadow-sm hover:shadow-xl border border-outline-variant/10 group cursor-pointer" data-aos="fade-up" data-aos-delay="200" onclick="toggleTreatment(this)">
+                    <div class="flex justify-between items-start mb-6">
+                        <div class="w-14 h-14 bg-secondary/10 rounded-2xl flex items-center justify-center group-hover:bg-secondary group-hover:text-white transition-all duration-300">
+                            <span class="material-symbols-outlined text-3xl">hearing</span>
+                        </div>
+                        <span class="material-symbols-outlined expand-icon text-on-surface-variant transition-transform duration-300">expand_more</span>
+                    </div>
+                    <h3 class="text-xl font-bold text-primary mb-3">ENT Care</h3>
+                    <p class="text-on-surface-variant text-sm leading-relaxed">Comprehensive care for Ear, Nose, and Throat disorders.</p>
+                    <div class="treatment-details">
+                        <p class="text-sm text-on-surface-variant border-t border-outline-variant/10 pt-4">Specialized treatments for Sinusitis, Tonsillitis, Hearing loss, and Sleep Apnea using advanced diagnostic and surgical tools.</p>
+                        <button class="mt-4 text-secondary font-bold text-sm flex items-center gap-2 group/btn">
+                            Learn More <span class="material-symbols-outlined text-sm group-hover/btn:translate-x-1 transition-transform">arrow_forward</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Treatment Card 3 -->
+                <div class="treatment-card bg-surface-container-lowest p-8 rounded-2xl shadow-sm hover:shadow-xl border border-outline-variant/10 group cursor-pointer" data-aos="fade-up" data-aos-delay="300" onclick="toggleTreatment(this)">
+                    <div class="flex justify-between items-start mb-6">
+                        <div class="w-14 h-14 bg-secondary/10 rounded-2xl flex items-center justify-center group-hover:bg-secondary group-hover:text-white transition-all duration-300">
+                            <span class="material-symbols-outlined text-3xl">medical_services</span>
+                        </div>
+                        <span class="material-symbols-outlined expand-icon text-on-surface-variant transition-transform duration-300">expand_more</span>
+                    </div>
+                    <h3 class="text-xl font-bold text-primary mb-3">General Surgery</h3>
+                    <p class="text-on-surface-variant text-sm leading-relaxed">Minimally invasive surgeries for various abdominal conditions.</p>
+                    <div class="treatment-details">
+                        <p class="text-sm text-on-surface-variant border-t border-outline-variant/10 pt-4">Expertise in Hernia repair, Appendectomy, and Gallbladder removal with a focus on laparoscopic (keyhole) surgery.</p>
+                        <button class="mt-4 text-secondary font-bold text-sm flex items-center gap-2 group/btn">
+                            Learn More <span class="material-symbols-outlined text-sm group-hover/btn:translate-x-1 transition-transform">arrow_forward</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Treatment Card 4 -->
+                <div class="treatment-card bg-surface-container-lowest p-8 rounded-2xl shadow-sm hover:shadow-xl border border-outline-variant/10 group cursor-pointer" data-aos="fade-up" data-aos-delay="400" onclick="toggleTreatment(this)">
+                    <div class="flex justify-between items-start mb-6">
+                        <div class="w-14 h-14 bg-secondary/10 rounded-2xl flex items-center justify-center group-hover:bg-secondary group-hover:text-white transition-all duration-300">
+                            <span class="material-symbols-outlined text-3xl">femur</span>
+                        </div>
+                        <span class="material-symbols-outlined expand-icon text-on-surface-variant transition-transform duration-300">expand_more</span>
+                    </div>
+                    <h3 class="text-xl font-bold text-primary mb-3">Orthopaedics</h3>
+                    <p class="text-on-surface-variant text-sm leading-relaxed">Advanced bone, joint, and spine care for all ages.</p>
+                    <div class="treatment-details">
+                        <p class="text-sm text-on-surface-variant border-t border-outline-variant/10 pt-4">Comprehensive care including Joint Replacement, Arthroscopy, and Spine surgery with modern rehabilitation support.</p>
+                        <button class="mt-4 text-secondary font-bold text-sm flex items-center gap-2 group/btn">
+                            Learn More <span class="material-symbols-outlined text-sm group-hover/btn:translate-x-1 transition-transform">arrow_forward</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Treatment Card 5 -->
+                <div class="treatment-card bg-surface-container-lowest p-8 rounded-2xl shadow-sm hover:shadow-xl border border-outline-variant/10 group cursor-pointer" data-aos="fade-up" data-aos-delay="500" onclick="toggleTreatment(this)">
+                    <div class="flex justify-between items-start mb-6">
+                        <div class="w-14 h-14 bg-secondary/10 rounded-2xl flex items-center justify-center group-hover:bg-secondary group-hover:text-white transition-all duration-300">
+                            <span class="material-symbols-outlined text-3xl">water_drop</span>
+                        </div>
+                        <span class="material-symbols-outlined expand-icon text-on-surface-variant transition-transform duration-300">expand_more</span>
+                    </div>
+                    <h3 class="text-xl font-bold text-primary mb-3">Urology</h3>
+                    <p class="text-on-surface-variant text-sm leading-relaxed">Specialized care for urinary tract conditions.</p>
+                    <div class="treatment-details">
+                        <p class="text-sm text-on-surface-variant border-t border-outline-variant/10 pt-4">Expert management of Kidney stones, Prostate issues, and Infertility using laser and robotic technologies.</p>
+                        <button class="mt-4 text-secondary font-bold text-sm flex items-center gap-2 group/btn">
+                            Learn More <span class="material-symbols-outlined text-sm group-hover/btn:translate-x-1 transition-transform">arrow_forward</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Treatment Card 6 -->
+                <div class="treatment-card bg-surface-container-lowest p-8 rounded-2xl shadow-sm hover:shadow-xl border border-outline-variant/10 group cursor-pointer" data-aos="fade-up" data-aos-delay="600" onclick="toggleTreatment(this)">
+                    <div class="flex justify-between items-start mb-6">
+                        <div class="w-14 h-14 bg-secondary/10 rounded-2xl flex items-center justify-center group-hover:bg-secondary group-hover:text-white transition-all duration-300">
+                            <span class="material-symbols-outlined text-3xl">female</span>
+                        </div>
+                        <span class="material-symbols-outlined expand-icon text-on-surface-variant transition-transform duration-300">expand_more</span>
+                    </div>
+                    <h3 class="text-xl font-bold text-primary mb-3">Gynaecology</h3>
+                    <p class="text-on-surface-variant text-sm leading-relaxed">Dedicated healthcare for women at every stage.</p>
+                    <div class="treatment-details">
+                        <p class="text-sm text-on-surface-variant border-t border-outline-variant/10 pt-4">Comprehensive services from Routine Check-ups and Maternity care to Minimally Invasive Gynaec-Surgeries.</p>
+                        <button class="mt-4 text-secondary font-bold text-sm flex items-center gap-2 group/btn">
+                            Learn More <span class="material-symbols-outlined text-sm group-hover/btn:translate-x-1 transition-transform">arrow_forward</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Our Treatment Process -->
+    <section class="py-24 bg-surface-container-low overflow-hidden">
+        <div class="max-w-7xl mx-auto px-8">
+            <div class="text-center mb-20" data-aos="fade-up">
+                <span class="text-secondary font-bold tracking-[0.2em] uppercase text-xs">How We Treat</span>
+                <h2 class="text-4xl font-black text-primary mt-4 tracking-tight">Your Journey to Recovery</h2>
+            </div>
+            
+            <div class="relative">
+                <!-- Connecting Line (Desktop) -->
+                <div class="hidden md:block absolute top-1/2 left-0 w-full h-0.5 process-line -translate-y-1/2 z-0 opacity-30"></div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-5 gap-12 relative z-10">
+                    <!-- Step 1 -->
+                    <div class="flex flex-col items-center text-center group" data-aos="fade-up" data-aos-delay="100">
+                        <div class="w-20 h-20 bg-white rounded-full border-4 border-secondary flex items-center justify-center mb-6 shadow-xl group-hover:scale-110 transition-transform duration-300">
+                            <span class="material-symbols-outlined text-3xl text-secondary">forum</span>
+                        </div>
+                        <h4 class="font-bold text-primary mb-2">1. Consultation</h4>
+                        <p class="text-xs text-on-surface-variant leading-relaxed">Detailed discussion of your medical history and concerns.</p>
+                    </div>
+                    
+                    <!-- Step 2 -->
+                    <div class="flex flex-col items-center text-center group" data-aos="fade-up" data-aos-delay="200">
+                        <div class="w-20 h-20 bg-white rounded-full border-4 border-secondary flex items-center justify-center mb-6 shadow-xl group-hover:scale-110 transition-transform duration-300">
+                            <span class="material-symbols-outlined text-3xl text-secondary">biotech</span>
+                        </div>
+                        <h4 class="font-bold text-primary mb-2">2. Diagnosis</h4>
+                        <p class="text-xs text-on-surface-variant leading-relaxed">Advanced imaging and diagnostic tests for precise evaluation.</p>
+                    </div>
+                    
+                    <!-- Step 3 -->
+                    <div class="flex flex-col items-center text-center group" data-aos="fade-up" data-aos-delay="300">
+                        <div class="w-20 h-20 bg-white rounded-full border-4 border-secondary flex items-center justify-center mb-6 shadow-xl group-hover:scale-110 transition-transform duration-300">
+                            <span class="material-symbols-outlined text-3xl text-secondary">assignment</span>
+                        </div>
+                        <h4 class="font-bold text-primary mb-2">3. Planning</h4>
+                        <p class="text-xs text-on-surface-variant leading-relaxed">Personalized surgical or medical treatment roadmap.</p>
+                    </div>
+                    
+                    <!-- Step 4 -->
+                    <div class="flex flex-col items-center text-center group" data-aos="fade-up" data-aos-delay="400">
+                        <div class="w-20 h-20 bg-white rounded-full border-4 border-secondary flex items-center justify-center mb-6 shadow-xl group-hover:scale-110 transition-transform duration-300">
+                            <span class="material-symbols-outlined text-3xl text-secondary">medical_information</span>
+                        </div>
+                        <h4 class="font-bold text-primary mb-2">4. Procedure</h4>
+                        <p class="text-xs text-on-surface-variant leading-relaxed">Expert surgical intervention using advanced technology.</p>
+                    </div>
+                    
+                    <!-- Step 5 -->
+                    <div class="flex flex-col items-center text-center group" data-aos="fade-up" data-aos-delay="500">
+                        <div class="w-20 h-20 bg-white rounded-full border-4 border-secondary flex items-center justify-center mb-6 shadow-xl group-hover:scale-110 transition-transform duration-300">
+                            <span class="material-symbols-outlined text-3xl text-secondary">home_health</span>
+                        </div>
+                        <h4 class="font-bold text-primary mb-2">5. Follow-up Care</h4>
+                        <p class="text-xs text-on-surface-variant leading-relaxed">Dedicated post-op recovery and long-term support.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Expert Consultants -->
+    <section class="py-24 bg-surface-container-high/30" id="doctors">
+        <div class="max-w-7xl mx-auto px-8">
+            <div class="flex justify-between items-end mb-16" data-aos="fade-up">
+                <div>
+                    <span class="text-secondary font-bold tracking-[0.2em] uppercase text-xs">The Best Hands</span>
+                    <h2 class="text-4xl font-black text-primary mt-4 tracking-tight">Expert Consultants</h2>
+                </div>
+                <button class="text-secondary font-bold flex items-center gap-2 hover:gap-4 transition-all">
+                    View All Doctors <span class="material-symbols-outlined">arrow_forward</span>
+                </button>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <!-- Doctor Cards -->
+                <div class="bg-white rounded-2xl overflow-hidden shadow-md hover:shadow-2xl transition-all group" data-aos="fade-up" data-aos-delay="100">
+                    <div class="h-64 overflow-hidden relative">
+                        <img alt="Dr. Sambit Patnaik"
+                            class="w-full h-full object-cover group-hover:scale-105 transition-transform"
+                            data-alt="Professional portrait of a male surgeon in white medical coat with stethoscope in a clean medical setting"
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuCzNIMhGUlu0R12Hhb4l9BddOxik-epB4JqjN7MOYEDvATnuhX1KR-6X3gHtDpmnyr8cd0edAQB8tgGjZY1YjtOCDhRjm1vs6n44u58pfPusW_CXfzT4qzhxd18veVoA3si8NBvZXpuAF2jd0oa1dN17zT-XU31TnIhifRYJR5Nzp-A6oJRvV8qlDNhX7H-pSep6zUIPUbidWRvoAr5TsiVOOmKDieAETGruuwCAhiuQcH0mzwZgw4ykDWSlziTym_M8Z_k1S3k2ZE" />
+                        <div
+                            class="absolute bottom-0 left-0 w-full p-4 bg-gradient-to-t from-primary/80 to-transparent">
+                            <span
+                                class="bg-secondary text-white text-[10px] px-2 py-1 rounded font-bold uppercase tracking-wider">Orthopaedics</span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h4 class="text-lg font-black text-primary">Dr. Sambit Patnaik</h4>
+                        <p class="text-sm text-on-surface-variant">MBBS, MS - Orthopaedics</p>
+                    </div>
+                </div>
+                <div class="bg-white rounded-2xl overflow-hidden shadow-md hover:shadow-2xl transition-all group" data-aos="fade-up" data-aos-delay="200">
+                    <div class="h-64 overflow-hidden relative">
+                        <img alt="Dr. Priyank Patel"
+                            class="w-full h-full object-cover group-hover:scale-105 transition-transform"
+                            data-alt="Portrait of a medical specialist in clinical attire, smiling, high-key lighting, professional background"
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuCf9xg5QJTr6sdcXpfiRCWSRGc13LjJAl-qdReOoHlakHoBOISuiIxUvKsoKaIvrCMN281JQa3zZ7NHaLgKlAF9bblw0YCB8d_2LU_QBxTSZEu-BO9LhgLPK6pOizRnFiDIw48oD2D2aWTADhL7dZRWrxuTUaqaI44UkpcpBT3-Zbn0J3zNgTaFZQ_gHxaAya-EXSc4bRVRNwBMyzKZ29wzvdCXw_2vtElhgpJQAqnPW1o5ywlRHtuJTgIQggk5hhTyYd9vsC8qlI8" />
+                        <div
+                            class="absolute bottom-0 left-0 w-full p-4 bg-gradient-to-t from-primary/80 to-transparent">
+                            <span
+                                class="bg-secondary text-white text-[10px] px-2 py-1 rounded font-bold uppercase tracking-wider">Spine
+                                Surgery</span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h4 class="text-lg font-black text-primary">Dr. Priyank Patel</h4>
+                        <p class="text-sm text-on-surface-variant">MBBS, MS, DNB</p>
+                    </div>
+                </div>
+                <div class="bg-white rounded-2xl overflow-hidden shadow-md hover:shadow-2xl transition-all group" data-aos="fade-up" data-aos-delay="300">
+                    <div class="h-64 overflow-hidden relative">
+                        <img alt="Dr. Sharmila Mulye"
+                            class="w-full h-full object-cover group-hover:scale-105 transition-transform"
+                            data-alt="Professional female physician in medical uniform against a soft-focus hospital interior background"
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuAE0jvwL7CLGebUqxNMTi4NpnLN_f0UhC1QoyYwbVbva9CEwplxdtyx-6DVKizQeUtlC6aAoi5UPD0yiyal7zkS6bRRY7oEsNZMhpx9zFWRfJNVNY5UsBy4pO9b2dfBkBXVi4r_e8OsQ5apPicbI-ttRtsJLat0eKjb_vbo4RfIWOxAHYIwYU4pwLitmt0WJALUe8lj3R7JR_K3ltEvbWk5yIaSVgDhbHDXD3Gln5xrdas_IjwLfMyXrj1DqEyKIHEhIt5lW4sj3QU" />
+                        <div
+                            class="absolute bottom-0 left-0 w-full p-4 bg-gradient-to-t from-primary/80 to-transparent">
+                            <span
+                                class="bg-secondary text-white text-[10px] px-2 py-1 rounded font-bold uppercase tracking-wider">Gynaecology</span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h4 class="text-lg font-black text-primary">Dr. Sharmila Mulye</h4>
+                        <p class="text-sm text-on-surface-variant">MBBS, MD - OBGYN</p>
+                    </div>
+                </div>
+                <div class="bg-white rounded-2xl overflow-hidden shadow-md hover:shadow-2xl transition-all group" data-aos="fade-up" data-aos-delay="200">
+                    <div class="h-64 overflow-hidden relative">
+                        <img alt="Dr. Dilip Rajpal"
+                            class="w-full h-full object-cover group-hover:scale-105 transition-transform"
+                            data-alt="Senior male doctor with professional medical experience, calm and authoritative expression, clinical setting"
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuB6P8qqgplqokB4_6D5ZAkI9fhFODJhhm37T-R9_u_9xbKj2rlwly8j4F4lIVMtHwyu8-J_IbDk58mZUBfHY0HXuuN8BKCVq9U2RJ2gChZ7rpYdvcCod2w4VY6vmjI3_qtiD82H3sqYYuHaGs03inR9BvERYzT7bkPLLv76zlXy3d-8E4Yew7zY1qBpPjRxAibp_B31919NWiOk30BzNeinjnptsNDjgZwBy9EenvDs_4EYqti-zM3b5cjiBDpC9Up0DQQoXfSx690" />
+                        <div
+                            class="absolute bottom-0 left-0 w-full p-4 bg-gradient-to-t from-primary/80 to-transparent">
+                            <span
+                                class="bg-secondary text-white text-[10px] px-2 py-1 rounded font-bold uppercase tracking-wider">General
+                                Surgery</span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h4 class="text-lg font-black text-primary">Dr. Dilip Rajpal</h4>
+                        <p class="text-sm text-on-surface-variant">MBBS, MS - Surgery</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Facilities -->
+    <section class="py-24 bg-primary text-on-primary overflow-hidden" id="facilities">
+        <div class="max-w-7xl mx-auto px-8 mb-16">
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div class="space-y-6" data-aos="fade-right">
+                    <span
+                        class="text-secondary-container font-bold tracking-[0.2em] uppercase text-xs">Infrastructure</span>
+                    <h2 class="text-4xl font-black tracking-tight leading-tight">Cutting-Edge Infrastructure for Faster
+                        Recovery</h2>
+                    <p class="text-on-primary-container text-lg leading-relaxed">
+                        Our facility in Chembur is equipped with the latest surgical robots, high-definition imaging
+                        systems, and a recovery environment that prioritizes patient comfort and safety.
+                    </p>
+                </div>
+                <div class="grid grid-cols-2 gap-4" data-aos="fade-left">
+                    <div class="bg-white/5 p-6 rounded-xl border border-white/10 hover:bg-white/10 transition-colors">
+                        <span class="material-symbols-outlined text-secondary-container mb-4 text-3xl">emergency</span>
+                        <h4 class="font-bold text-sm">24/7 Pharmacy</h4>
+                    </div>
+                    <div class="bg-white/5 p-6 rounded-xl border border-white/10 hover:bg-white/10 transition-colors">
+                        <span class="material-symbols-outlined text-secondary-container mb-4 text-3xl">biotech</span>
+                        <h4 class="font-bold text-sm">Advanced Lab</h4>
+                    </div>
+                    <div class="bg-white/5 p-6 rounded-xl border border-white/10 hover:bg-white/10 transition-colors">
+                        <span class="material-symbols-outlined text-secondary-container mb-4 text-3xl">radiology</span>
+                        <h4 class="font-bold text-sm">Digital X-Ray</h4>
+                    </div>
+                    <div class="bg-white/5 p-6 rounded-xl border border-white/10 hover:bg-white/10 transition-colors">
+                        <span class="material-symbols-outlined text-secondary-container mb-4 text-3xl">restaurant</span>
+                        <h4 class="font-bold text-sm">Dietary Support</h4>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="flex gap-4 overflow-x-auto px-8 pb-8 no-scrollbar">
+            <div class="min-w-[400px] h-[300px] rounded-2xl overflow-hidden relative flex-shrink-0 shadow-2xl">
+                <img class="w-full h-full object-cover"
+                    data-alt="High-tech modern operating theatre with advanced surgical robotic equipment and sterile lighting"
+                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuC0bDqM4JivOpdWqLvzbs5k601T7C6brCxD7U0IObm52UrNj6bu7inmKdScMgjrqPcTF0j1ddJQ7oGYqikjPAAeeaMKNvB_VkWDeCYIH1uyiLnR-mI306cawmJMMxoho_u6838pdgR3AKWGP0fZV5wzFY-iLkvqt7krGUdwdzB3ej25dEFQQIDn886NTHGBDXNR7KwuLkFSdL2VrbQC9WLyV0yXQt4Sre5mqtIxVoQLgYlZlSi1NQzUtf6d8oBNJ6bEVftBj23gwMc" />
+                <div class="absolute inset-0 bg-primary/20 flex items-end p-6">
+                    <span class="font-bold text-lg">Smart Operating Theatre</span>
+                </div>
+            </div>
+            <div class="min-w-[400px] h-[300px] rounded-2xl overflow-hidden relative flex-shrink-0 shadow-2xl">
+                <img class="w-full h-full object-cover"
+                    data-alt="Clean minimal hospital reception desk with warm wood accents and professional staff area"
+                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuAppHHrI-IcdMjqbnoKOG46QFgfPS5Z2wPVlMEPIMxEWMKqDRSmrC72OZapfFjfp0JdRhYZAeuI0iRTUypaiXLGY9fe7L6Vjhn98_pNzD74FDhEh33BhU6Wc_Yn_vWpWKgBoZFUUZSArqDpJ2H7yytYmyFBxt7V4Ffgvi3cgMMnIDojyL0hYlAI9xf6eFrdD45ptvnwRn6zezXR1t_scW1C2-YPyaZZtXKLnlTEhtrAl4Cf8gzih9YlWCclltl0a7zwfsorPvkXA2I" />
+                <div class="absolute inset-0 bg-primary/20 flex items-end p-6">
+                    <span class="font-bold text-lg">Premium Reception</span>
+                </div>
+            </div>
+            <div class="min-w-[400px] h-[300px] rounded-2xl overflow-hidden relative flex-shrink-0 shadow-2xl">
+                <img class="w-full h-full object-cover"
+                    data-alt="Private luxury patient recovery room with floor to ceiling window and comfortable medical bed"
+                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuDt1Wzgiknv7qV7HdRQLitbeAFTGEnQNp07aGhK4yBa8jaWM-i9-C25xJNbl9qf40NkcRfEEN7yFO3aVtKYjRM9Akq1D9J3LxnoGu0DFxmb8NrypickHUVh7flBHMxnDfkyS_e_Mo-RH91VTCHwP-PyBV1hpsfs0-C8UY6Sq07PzxyVAWDdac-ClWIvf6APZXkEKAzlvmaDCcg6eiZn0-XjiSvbNb6clW0AOgN8H1ZKrZSVTbYKftZTAdzxHRwNzEKTEyKFzQQXSR0" />
+                <div class="absolute inset-0 bg-primary/20 flex items-end p-6">
+                    <span class="font-bold text-lg">Luxury Suite</span>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Why Apollo Spectra? -->
+    <section class="py-24 bg-surface overflow-hidden">
+        <div class="max-w-7xl mx-auto px-8">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <span class="text-secondary font-bold tracking-[0.2em] uppercase text-xs">Trust & Quality</span>
+                <h2 class="text-4xl font-black text-primary mt-4 tracking-tight">Why Patients Choose Us</h2>
+            </div>
+            <div class="grid md:grid-cols-3 gap-12">
+                <div class="space-y-4 hover:translate-y-[-10px] transition-transform duration-300 bg-surface-container-high/20 p-8 rounded-2xl border border-outline-variant/5" data-aos="fade-up" data-aos-delay="100">
+                    <div class="w-16 h-1 bg-secondary mb-6"></div>
+                    <div class="w-12 h-12 bg-secondary/10 rounded-full flex items-center justify-center mb-4">
+                        <span class="material-symbols-outlined text-secondary">groups</span>
+                    </div>
+                    <h3 class="text-2xl font-black text-primary">Patient-First Culture</h3>
+                    <p class="text-on-surface-variant leading-relaxed">Personalized attention that ensures each patient
+                        is treated like family throughout their recovery journey.</p>
+                </div>
+                <div class="space-y-4 hover:translate-y-[-10px] transition-transform duration-300 bg-surface-container-high/20 p-8 rounded-2xl border border-outline-variant/5" data-aos="fade-up" data-aos-delay="200">
+                    <div class="w-16 h-1 bg-secondary mb-6"></div>
+                    <div class="w-12 h-12 bg-secondary/10 rounded-full flex items-center justify-center mb-4">
+                        <span class="material-symbols-outlined text-secondary">clinical_notes</span>
+                    </div>
+                    <h3 class="text-2xl font-black text-primary">Clinical Excellence</h3>
+                    <p class="text-on-surface-variant leading-relaxed">Multi-disciplinary teams of experts utilizing the
+                        latest medical protocols for optimal surgical outcomes.</p>
+                </div>
+                <div class="space-y-4 hover:translate-y-[-10px] transition-transform duration-300 bg-surface-container-high/20 p-8 rounded-2xl border border-outline-variant/5" data-aos="fade-up" data-aos-delay="300">
+                    <div class="w-16 h-1 bg-secondary mb-6"></div>
+                    <div class="w-12 h-12 bg-secondary/10 rounded-full flex items-center justify-center mb-4">
+                        <span class="material-symbols-outlined text-secondary">rocket_launch</span>
+                    </div>
+                    <h3 class="text-2xl font-black text-primary">Swift Recovery</h3>
+                    <p class="text-on-surface-variant leading-relaxed">Specialized post-op care models and minimally
+                        invasive techniques designed to get you back home faster.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Patient Info -->
+    <section class="py-24 bg-surface-container-low" id="patient-info">
+        <div class="max-w-7xl mx-auto px-8">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <h2 class="text-4xl font-black text-primary tracking-tight">Essential Patient Information</h2>
+            </div>
+            <div class="grid md:grid-cols-3 gap-8 mb-16">
+                <div class="bg-white p-8 rounded-2xl shadow-sm space-y-4" data-aos="fade-up" data-aos-delay="100">
+                    <span class="material-symbols-outlined text-secondary text-4xl">schedule</span>
+                    <h4 class="text-xl font-bold text-primary">OPD Hours</h4>
+                    <p class="text-on-surface-variant">Monday – Saturday<br />09:00 AM – 08:00 PM</p>
+                </div>
+                <div class="bg-white p-8 rounded-2xl shadow-sm space-y-4" data-aos="fade-up" data-aos-delay="200">
+                    <span class="material-symbols-outlined text-secondary text-4xl">group</span>
+                    <h4 class="text-xl font-bold text-primary">Visiting Hours</h4>
+                    <p class="text-on-surface-variant">04:00 PM – 06:00 PM (Ward)<br />11:00 AM – 12:00 PM (ICU)</p>
+                </div>
+                <div class="bg-white p-8 rounded-2xl shadow-sm space-y-4" data-aos="fade-up" data-aos-delay="300">
+                    <span class="material-symbols-outlined text-secondary text-4xl">payments</span>
+                    <h4 class="text-xl font-bold text-primary">Cashless Insurance</h4>
+                    <p class="text-on-surface-variant">Tie-ups with all major TPAs and Insurance providers in India.</p>
+                </div>
+            </div>
+            <!-- Admission Strip -->
+            <div class="bg-primary-container text-white p-8 rounded-3xl overflow-hidden relative" data-aos="zoom-in">
+                <div class="absolute right-0 top-0 opacity-10">
+                    <span class="material-symbols-outlined text-[200px]"
+                        style="font-variation-settings: 'FILL' 1;">account_tree</span>
+                </div>
+                <h4 class="text-2xl font-bold mb-8">Simplified Admission Journey</h4>
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-8 relative z-10">
+                    <div class="flex items-center gap-4">
+                        <div
+                            class="w-10 h-10 rounded-full border-2 border-secondary flex items-center justify-center font-bold">
+                            1</div>
+                        <span class="font-medium text-sm">Initial Consultation</span>
+                    </div>
+                    <div class="flex items-center gap-4">
+                        <div
+                            class="w-10 h-10 rounded-full border-2 border-secondary flex items-center justify-center font-bold">
+                            2</div>
+                        <span class="font-medium text-sm">Financial Counseling</span>
+                    </div>
+                    <div class="flex items-center gap-4">
+                        <div
+                            class="w-10 h-10 rounded-full border-2 border-secondary flex items-center justify-center font-bold">
+                            3</div>
+                        <span class="font-medium text-sm">Smooth Registration</span>
+                    </div>
+                    <div class="flex items-center gap-4">
+                        <div
+                            class="w-10 h-10 rounded-full border-2 border-secondary flex items-center justify-center font-bold">
+                            4</div>
+                        <span class="font-medium text-sm">Procedure &amp; Recovery</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Testimonials -->
+    <section class="py-24 bg-surface" id="testimonials">
+        <div class="max-w-7xl mx-auto px-8">
+            <div class="flex items-center gap-8 mb-16" data-aos="fade-up">
+                <h2 class="text-4xl font-black text-primary tracking-tight">Voices of Healing</h2>
+                <div class="h-px flex-grow bg-outline-variant/30"></div>
+                <div class="flex items-center gap-2 bg-tertiary-fixed p-3 rounded-xl">
+                    <span class="material-symbols-outlined text-tertiary"
+                        style="font-variation-settings: 'FILL' 1;">star</span>
+                    <span class="font-bold text-tertiary">4.6/5</span>
+                </div>
+            </div>
+            
+            <div class="overflow-hidden cursor-grab active:cursor-grabbing" data-aos="fade-up">
+                <div class="testimonial-track flex gap-8">
+                    <!-- Slide 1 -->
+                    <div class="min-w-full md:min-w-[400px] bg-surface-container-low p-8 rounded-2xl relative flex-shrink-0">
+                        <span class="material-symbols-outlined text-6xl text-secondary/20 absolute top-4 right-4">format_quote</span>
+                        <p class="text-on-surface-variant italic mb-6 leading-relaxed">"The surgical experience at Apollo Chembur was world-class. From the surgeons to the nursing staff, everyone was incredibly supportive during my recovery."</p>
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 bg-secondary rounded-full flex items-center justify-center text-white font-bold">RK</div>
+                            <div>
+                                <h5 class="font-bold text-primary">Rajesh Kumar</h5>
+                                <p class="text-xs text-on-surface-variant">General Surgery Patient</p>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Slide 2 -->
+                    <div class="min-w-full md:min-w-[400px] bg-surface-container-low p-8 rounded-2xl relative flex-shrink-0">
+                        <span class="material-symbols-outlined text-6xl text-secondary/20 absolute top-4 right-4">format_quote</span>
+                        <p class="text-on-surface-variant italic mb-6 leading-relaxed">"Very professional and clean environment. The admission process was seamless and the doctors took time to explain everything in detail."</p>
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 bg-secondary rounded-full flex items-center justify-center text-white font-bold">AM</div>
+                            <div>
+                                <h5 class="font-bold text-primary">Anjali Mehta</h5>
+                                <p class="text-xs text-on-surface-variant">ENT Surgery Patient</p>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Slide 3 -->
+                    <div class="min-w-full md:min-w-[400px] bg-surface-container-low p-8 rounded-2xl relative flex-shrink-0">
+                        <span class="material-symbols-outlined text-6xl text-secondary/20 absolute top-4 right-4">format_quote</span>
+                        <p class="text-on-surface-variant italic mb-6 leading-relaxed">"Best decision for my knee replacement. The physiotherapy team is excellent. I'm already walking better in just two weeks post-surgery."</p>
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 bg-secondary rounded-full flex items-center justify-center text-white font-bold">VP</div>
+                            <div>
+                                <h5 class="font-bold text-primary">Vijay Patil</h5>
+                                <p class="text-xs text-on-surface-variant">Orthopaedic Patient</p>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Slide 4 (New) -->
+                    <div class="min-w-full md:min-w-[400px] bg-surface-container-low p-8 rounded-2xl relative flex-shrink-0">
+                        <span class="material-symbols-outlined text-6xl text-secondary/20 absolute top-4 right-4">format_quote</span>
+                        <p class="text-on-surface-variant italic mb-6 leading-relaxed">"The level of care provided by the nursing staff at Apollo Spectra is unmatched. They made me feel at home during a difficult time."</p>
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 bg-secondary rounded-full flex items-center justify-center text-white font-bold">SN</div>
+                            <div>
+                                <h5 class="font-bold text-primary">Suresh Nair</h5>
+                                <p class="text-xs text-on-surface-variant">Urology Patient</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Slider Controls -->
+                <div class="flex justify-center gap-4 mt-12">
+                    <button onclick="prevSlide()" class="p-3 rounded-full border border-outline-variant/30 hover:bg-secondary hover:text-white transition-all text-on-surface-variant">
+                        <span class="material-symbols-outlined">chevron_left</span>
+                    </button>
+                    <button onclick="nextSlide()" class="p-3 rounded-full border border-outline-variant/30 hover:bg-secondary hover:text-white transition-all text-on-surface-variant">
+                        <span class="material-symbols-outlined">chevron_right</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Appointment CTA -->
+    <section class="py-24 px-8" id="appointment">
+        <div
+            class="max-w-7xl mx-auto bg-gradient-to-br from-primary via-[#0a2647] to-secondary p-12 rounded-[2rem] text-white shadow-2xl relative overflow-hidden" data-aos="zoom-in">
+            <div
+                class="absolute top-0 right-0 w-64 h-64 bg-white/5 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2">
+            </div>
+            <div class="grid md:grid-cols-2 gap-16 items-center relative z-10">
+                <div>
+                    <h2 class="text-4xl font-black mb-6 leading-tight">Begin Your Path to Better Health Today.</h2>
+                    <p class="text-on-primary-container text-lg mb-8">Schedule your consultation with Mumbai's leading
+                        surgical experts in Chembur.</p>
+                    <div class="space-y-4">
+                        <div class="flex items-center gap-4">
+                            <span class="material-symbols-outlined text-secondary-container">call</span>
+                            <span class="font-bold">+91 22 4117 0000</span>
+                        </div>
+                        <div class="flex items-center gap-4">
+                            <span class="material-symbols-outlined text-secondary-container">mail</span>
+                            <span class="font-bold">contact.chembur@apollospectra.com</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-white p-8 rounded-2xl text-on-surface shadow-2xl" data-aos="fade-left" data-aos-delay="200">
+                    <form id="appointmentForm" class="space-y-4">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div>
+                                <label
+                                    class="text-xs font-bold uppercase tracking-widest text-on-surface-variant mb-2 block">Full Name</label>
+                                <input id="userName" required
+                                    class="w-full bg-surface-container-high border-0 rounded-xl focus:ring-2 focus:ring-secondary text-sm px-4 py-3"
+                                    placeholder="Your Full Name" type="text" />
+                            </div>
+                            <div>
+                                <label
+                                    class="text-xs font-bold uppercase tracking-widest text-on-surface-variant mb-2 block">Phone</label>
+                                <input id="userPhone" required
+                                    class="w-full bg-surface-container-high border-0 rounded-xl focus:ring-2 focus:ring-secondary text-sm px-4 py-3"
+                                    placeholder="Mobile Number" type="tel" />
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div>
+                                <label
+                                    class="text-xs font-bold uppercase tracking-widest text-on-surface-variant mb-2 block">Preferred Date</label>
+                                <input id="prefDate" required
+                                    class="w-full bg-surface-container-high border-0 rounded-xl focus:ring-2 focus:ring-secondary text-sm px-4 py-3"
+                                    type="date" />
+                            </div>
+                            <div>
+                                <label
+                                    class="text-xs font-bold uppercase tracking-widest text-on-surface-variant mb-2 block">Preferred Time</label>
+                                <select id="prefTime" required
+                                    class="w-full bg-surface-container-high border-0 rounded-xl focus:ring-2 focus:ring-secondary text-sm px-4 py-3">
+                                    <option value="" disabled selected>Select Time</option>
+                                    <option>10:00 AM</option>
+                                    <option>11:00 AM</option>
+                                    <option>12:00 PM</option>
+                                    <option>01:00 PM</option>
+                                    <option>02:00 PM</option>
+                                    <option>03:00 PM</option>
+                                    <option>04:00 PM</option>
+                                    <option>05:00 PM</option>
+                                    <option>06:00 PM</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div>
+                            <label
+                                class="text-xs font-bold uppercase tracking-widest text-on-surface-variant mb-2 block">Message (Optional)</label>
+                            <textarea id="userMsg" rows="2"
+                                class="w-full bg-surface-container-high border-0 rounded-xl focus:ring-2 focus:ring-secondary text-sm px-4 py-3"
+                                placeholder="Your health concerns..."></textarea>
+                        </div>
+                        <button type="submit"
+                            class="w-full bg-primary text-white font-black py-4 rounded-xl hover:bg-opacity-90 transition-all mt-4 shadow-lg active:scale-95 group">
+                            Book Appointment 
+                            <span class="material-symbols-outlined ml-2 group-hover:translate-x-1 transition-transform">send</span>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Location & Contact -->
+    <section class="py-24 bg-surface-container-high/30 overflow-hidden">
+        <div class="max-w-7xl mx-auto px-8 grid md:grid-cols-2 gap-16">
+            <div data-aos="fade-right">
+                <h3 class="text-3xl font-black text-primary mb-8 tracking-tight">Visit Us</h3>
+                <div class="space-y-8">
+                    <div class="flex gap-6">
+                        <div
+                            class="w-12 h-12 bg-white rounded-full shadow-md flex items-center justify-center flex-shrink-0">
+                            <span class="material-symbols-outlined text-secondary">location_on</span>
+                        </div>
+                        <div>
+                            <h5 class="font-bold text-primary mb-1">Address</h5>
+                            <p class="text-on-surface-variant">OPD 1, Chembur Gaothan, Near Chembur Post Office,
+                                Chembur, Mumbai, Maharashtra 400071</p>
+                        </div>
+                    </div>
+                    <div class="flex gap-6">
+                        <div
+                            class="w-12 h-12 bg-white rounded-full shadow-md flex items-center justify-center flex-shrink-0">
+                            <span class="material-symbols-outlined text-secondary">directions</span>
+                        </div>
+                        <div>
+                            <h5 class="font-bold text-primary mb-1">Directions</h5>
+                            <p class="text-on-surface-variant">Easily accessible via Eastern Express Highway and SCLR.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="rounded-3xl overflow-hidden shadow-2xl h-[400px] border-4 border-white" data-aos="fade-left">
+                <div class="w-full h-full bg-slate-200 flex items-center justify-center">
+                    <!-- Map Placeholder -->
+                    <div class="text-center">
+                        <span class="material-symbols-outlined text-6xl text-on-surface-variant mb-4">map</span>
+                        <p class="text-on-surface-variant font-bold">Chembur, Mumbai</p>
+                        <img class="hidden" data-location="Chembur, Mumbai"
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuCKc7lSUWc6G0kSxqiFo0AIJrwMCcW7dNGpkcQj9mNxH-vWlesaa7tvcNhhANG2qO2eiGhYf1oYDUgdbWdCb_7VfiFhFJKLdqtdNesUghTkpuaQ5WNoYQ1h-tl05iqPkvHNDxh0UY-KkynOiDKshJID7uFplX2eNH5nn5m5vB7VzTJyRTevuqUYvnYvEQzh96VkKJoI47QyhDuqUTgK3xtbhDBqX83uHxcqBBhuYTOfFjblEU7lum-oyYZCJOf3-1dq1BapX6kBBy4" />
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Footer -->
+    <footer class="bg-primary text-white">
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-12 px-8 py-16 max-w-7xl mx-auto">
+            <div class="md:col-span-1">
+                <span class="text-2xl font-black text-white mb-4 block">Apollo Spectra</span>
+                <p class="text-on-primary-container text-sm leading-relaxed mb-6">Redefining surgical care with clinical
+                    excellence and personalized patient journeys.</p>
+                <div class="flex gap-4">
+                    <div
+                        class="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center hover:bg-secondary transition-colors cursor-pointer">
+                        <img alt="Facebook" class="w-4 h-4 invert"
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuB5z8TtH8ZNUK0bxGgtARn9r2dhvV76LiCzc60qoSoFVzrSmIMwnmt67OyEvPGvxu0h1GmC8ozziWbTkXQYQUT8G1U4IR18IcLz9HS_KFmt5qRLKMaOWXH6wyUuE6DMVxqxKNPXe4ClZZNI0Pu9vehs8BxkumcW5IPU0nAZ_muHOv11K8kD7e1QL_49uA1DLdlGcEPGz6QtqpUau6OkFAmlo7G0q-MjWzLUL94dCb7zjLoy7Ez_nfnJ1hB6n1Ihka2QRAOWw9mPHzY" />
+                    </div>
+                    <div
+                        class="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center hover:bg-secondary transition-colors cursor-pointer">
+                        <img alt="Instagram" class="w-4 h-4 invert"
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuAx0tTIEkFLqFh_MRdwERdAO_d1vaqc7oD2AxbhBh-ATS0O6r4IaXVPltdO2i4EiiEz04kK8-fWTEAIWorwIZsp24VuVutwOYIOgHm0Jl2-C2vmBo_ZG2G1CZJx7mtfleXZDFrMMHQBhl_mt5pM-_0lLgAUdbt_hfXO6_J0wJaXa1C3bR9QEv9dCTggrMB71Gl_G7bJNUHOd2nYZgi-DHX-mnGDzKYLEYN0BF_IAT7TsQkJwLejRHp1U1CkbN7xY_WHjAXmRhV3Cl0" />
+                    </div>
+                    <div
+                        class="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center hover:bg-secondary transition-colors cursor-pointer">
+                        <img alt="Twitter" class="w-4 h-4 invert"
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuCp7wihATwEgX6bgOutawudELNV80cVYtNey6WG89066x8bPrTKKStavIfaVd115cl8DFb7MPrlEbuXlyK1gAkloR_sw_O03PNdgN144-N4bJKZj3kEn7PGSGvVxBMfWRaii9IpAl4vxi2CpjeXmngAjek9fIxhoO31AyzR8JT4BKxpzu6eXjx9ihn-Mg4bwfl7T6vfdxte7yZ9QEzAFx7mFyqBYje18ClN2yvmx3ww_k8WOS7aSNte6vj713ppcm0r9vqkTA91OXc" />
+                    </div>
+                </div>
+            </div>
+            <div>
+                <h6 class="font-bold mb-6 text-secondary-container uppercase tracking-widest text-xs">Navigation</h6>
+                <ul class="space-y-3 text-sm text-on-primary-container">
+                    <li><a class="hover:text-white transition-colors" href="#home">Home</a></li>
+                    <li><a class="hover:text-white transition-colors" href="#about">About Us</a></li>
+                    <li><a class="hover:text-white transition-colors" href="#specialities">Specialities</a></li>
+                    <li><a class="hover:text-white transition-colors" href="#doctors">Doctors</a></li>
+                </ul>
+            </div>
+            <div>
+                <h6 class="font-bold mb-6 text-secondary-container uppercase tracking-widest text-xs">Quick Links</h6>
+                <ul class="space-y-3 text-sm text-on-primary-container">
+                    <li><a class="hover:text-white transition-colors" href="#">Book Appointment</a></li>
+                    <li><a class="hover:text-white transition-colors" href="#">Emergency Care</a></li>
+                    <li><a class="hover:text-white transition-colors" href="#">International Patients</a></li>
+                    <li><a class="hover:text-white transition-colors" href="#">Health Packages</a></li>
+                </ul>
+            </div>
+            <div>
+                <h6 class="font-bold mb-6 text-secondary-container uppercase tracking-widest text-xs">Legal</h6>
+                <ul class="space-y-3 text-sm text-on-primary-container">
+                    <li><a class="hover:text-white transition-colors" href="#">Privacy Policy</a></li>
+                    <li><a class="hover:text-white transition-colors" href="#">Terms of Service</a></li>
+                    <li><a class="hover:text-white transition-colors" href="#">Cookie Policy</a></li>
+                    <li><a class="hover:text-white transition-colors" href="#">Sitemap</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="border-t border-white/5 py-8 text-center text-xs text-on-primary-container px-8">
+            <p>© 2024 Apollo Spectra Hospitals. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Sticky Contact Buttons -->
+    <div class="fixed bottom-6 right-6 z-[60] flex flex-col gap-4">
+        <!-- WhatsApp Button -->
+        <a href="https://wa.me/912241170000?text=Hello%20Apollo%20Spectra,%20I'd%20like%20to%20book%20an%20appointment." target="_blank"
+            class="sticky-btn w-14 h-14 bg-[#25D366] text-white rounded-full flex items-center justify-center shadow-2xl">
+            <svg class="w-8 h-8 fill-current" viewBox="0 0 24 24">
+                <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-4.821 4.754a8.962 8.962 0 01-4.433-1.176l-.318-.189-3.295.865.881-3.21-.208-.33a8.932 8.932 0 01-1.37-4.71c0-4.943 4.02-8.963 8.963-8.963 2.395 0 4.647.933 6.339 2.626a8.904 8.904 0 012.627 6.337c0 4.944-4.02 8.965-8.963 8.965m9.544-16.883A10.603 10.603 0 0012.652 1.13C6.79 1.13 2.031 5.889 2.031 11.75c0 1.876.49 3.707 1.418 5.328L1.5 23l6.135-1.61a10.612 10.612 0 005.013 1.26c5.86 0 10.618-4.759 10.618-10.62a10.59 10.59 0 00-3.075-7.509z"/>
+            </svg>
+        </a>
+        <!-- Call Button -->
+        <a href="tel:+912241170000"
+            class="sticky-btn w-14 h-14 bg-secondary text-white rounded-full flex items-center justify-center shadow-2xl">
+            <span class="material-symbols-outlined text-3xl">call</span>
+        </a>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        // Initialize AOS
+        AOS.init({
+            duration: 800,
+            easing: 'ease-in-out',
+            once: true,
+            mirror: false
+        });
+
+        // Treatment Card Toggle
+        function toggleTreatment(card) {
+            const allCards = document.querySelectorAll('.treatment-card');
+            allCards.forEach(c => {
+                if (c !== card) c.classList.remove('expanded');
+            });
+            card.classList.toggle('expanded');
+        }
+
+        // Testimonial Slider
+        const track = document.querySelector('.testimonial-track');
+        let index = 0;
+
+        function updateSlider() {
+            const width = track.firstElementChild.offsetWidth + 32; // width + gap
+            track.style.transform = `translateX(-${index * width}px)`;
+        }
+
+        function nextSlide() {
+            const max = track.children.length - (window.innerWidth >= 768 ? 2 : 1);
+            index = index >= max ? 0 : index + 1;
+            updateSlider();
+        }
+
+        function prevSlide() {
+            index = index <= 0 ? track.children.length - (window.innerWidth >= 768 ? 2 : 1) : index - 1;
+            updateSlider();
+        }
+
+        // Auto Scroll Testimonials
+        setInterval(nextSlide, 5000);
+
+        // Appointment Form Logic
+        document.getElementById('appointmentForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const name = document.getElementById('userName').value;
+            const phone = document.getElementById('userPhone').value;
+            const date = document.getElementById('prefDate').value;
+            const time = document.getElementById('prefTime').value;
+            const msg = document.getElementById('userMsg').value;
+            
+            const whatsappMsg = `Hello Doctor, I want to book an appointment.\n\nName: ${name}\nPhone: ${phone}\nDate: ${date}\nTime: ${time}\nMessage: ${msg}`;
+            const encodedMsg = encodeURIComponent(whatsappMsg);
+            
+            window.open(`https://wa.me/912241170000?text=${encodedMsg}`, '_blank');
+        });
+
+        // Dynamic Header
+        window.addEventListener('scroll', () => {
+            const nav = document.querySelector('nav');
+            if (window.scrollY > 50) {
+                nav.classList.add('shadow-lg');
+            } else {
+                nav.classList.remove('shadow-lg');
+            }
+        });
+    </script>
+</body>
+
+</html>
